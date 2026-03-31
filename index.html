@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swift Patterns Daily — Kyra's iOS Leadership Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFDF8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --accent: #E8642C;
+  --accent-light: #FFF3ED;
+  --border: #E8E4DD;
+  --card-bg: #fff;
+  --code-bg: #F6F3EE;
+  --success: #2D8A4E;
+  --error: #D64045;
+  --quiz-correct: #E8F5E9;
+  --quiz-wrong: #FFEBEE;
+  --tag-platform: #E3F2FD;
+  --tag-language: #F3E5F5;
+  --tag-classic: #FFF3E0;
+  --tag-career: #E8F5E9;
+  --tag-leadership: #FCE4EC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  border-bottom: 3px solid var(--text);
+  padding: 20px 0;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links a, .nav-links button {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links button:hover { color: var(--accent); }
+
+/* ─── MAIN CONTENT ─── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── HOME VIEW ─── */
+.home-hero {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+.home-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.home-hero p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 540px;
+}
+.week-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+.week-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.week-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.lesson-list { display: flex; flex-direction: column; gap: 8px; }
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+.lesson-item:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.lesson-day {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  min-width: 36px;
+}
+.lesson-title-text {
+  font-weight: 600;
+  font-size: 15px;
+  flex: 1;
+}
+.lesson-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.tag-platform { background: var(--tag-platform); color: #1565C0; }
+.tag-language { background: var(--tag-language); color: #7B1FA2; }
+.tag-classic { background: var(--tag-classic); color: #E65100; }
+.tag-career { background: var(--tag-career); color: #2E7D32; }
+.tag-leadership { background: var(--tag-leadership); color: #C62828; }
+.tag-quiz { background: var(--accent); color: #fff; }
+.lesson-arrow { color: var(--text-secondary); font-size: 18px; }
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar-container {
+  padding: 24px 0 0;
+}
+.progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ─── LESSON VIEW ─── */
+.lesson-header {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.lesson-view h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.lesson-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+.lesson-body {
+  padding: 32px 0;
+}
+.lesson-body h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 32px 0 12px;
+}
+.lesson-body h2:first-child { margin-top: 0; }
+.lesson-body p { margin-bottom: 16px; font-size: 16.5px; }
+.lesson-body strong { font-weight: 700; }
+.lesson-body code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.lesson-body pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.lesson-body pre .kw { color: #cba6f7; }
+.lesson-body pre .fn { color: #89b4fa; }
+.lesson-body pre .str { color: #a6e3a1; }
+.lesson-body pre .cm { color: #6c7086; font-style: italic; }
+.lesson-body pre .tp { color: #f9e2af; }
+.lesson-body pre .num { color: #fab387; }
+.callout {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.key-takeaway {
+  background: #F0FFF4;
+  border: 1px solid #C6F6D5;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 32px 0;
+}
+.key-takeaway h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--success);
+  margin-bottom: 8px;
+}
+
+/* ─── LESSON NAV ─── */
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+}
+.lesson-nav button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.nav-prev {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.nav-next {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+}
+.nav-prev:hover { border-color: var(--text); }
+.nav-next:hover { background: #D4581F; }
+.btn-complete {
+  background: var(--success);
+  border: 1px solid var(--success);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-complete:hover { background: #256F3E; }
+.btn-complete.completed {
+  background: var(--card-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ─── QUIZ VIEW ─── */
+.quiz-container { padding: 32px 0 48px; }
+.quiz-question {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.quiz-question h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.quiz-q-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 15px;
+}
+.quiz-option:hover { border-color: var(--accent); background: var(--accent-light); }
+.quiz-option.selected { border-color: var(--accent); background: var(--accent-light); }
+.quiz-option.correct { border-color: var(--success); background: var(--quiz-correct); }
+.quiz-option.wrong { border-color: var(--error); background: var(--quiz-wrong); }
+.quiz-option .opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--code-bg);
+  flex-shrink: 0;
+}
+.quiz-submit {
+  margin-top: 24px;
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.quiz-submit:hover { background: #D4581F; }
+.quiz-result {
+  text-align: center;
+  padding: 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 24px;
+}
+.quiz-score {
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.quiz-explanation {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ─── DASHBOARD VIEW ─── */
+.dashboard { padding: 48px 0; }
+.dashboard h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ─── STREAK CALENDAR ─── */
+.streak-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+.streak-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--border);
+}
+.streak-cell.done { background: var(--accent); }
+.streak-cell.today { border: 2px solid var(--text); }
+
+/* ─── FOOTER ─── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 48px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .home-hero h1 { font-size: 30px; }
+  .lesson-view h1 { font-size: 28px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; gap: 12px; }
+}
+
+.hidden { display: none !important; }
+
+/* ─── TODAY BADGE ─── */
+.today-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" onclick="showHome()">Swift Patterns <span>Daily</span></a>
+    <nav class="nav-links">
+      <button onclick="showHome()">Curriculum</button>
+      <button onclick="showDashboard()">Dashboard</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<footer class="site-footer">
+  <div class="container">
+    Built for Kyra's Q2 2026 iOS Leadership Journey &middot; Inspired by <a href="https://www.hackingwithswift.com" target="_blank" style="color:var(--accent)">Hacking with Swift</a> by Paul Hudson
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+// CURRICULUM DATA — 12 Weeks, 60 items
+// ══════════════════════════════════════════════
+
+const START_DATE = new Date(2026, 3, 6); // April 6, 2026 (Monday)
+
+const curriculum = [
+  // ─── WEEK 1: Architectural Patterns ───
+  {
+    week: 1,
+    weekTitle: "Architectural Patterns: The Foundation",
+    items: [
+      {
+        day: "Mon", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "MVC — The Pattern Apple Built Everything On",
+        subtitle: "Why Model-View-Controller still matters and how it actually works under the hood.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Every iOS app you've ever shipped sits on top of one architectural pattern: <strong>Model-View-Controller</strong>. It's so embedded in UIKit that you can't avoid it — and honestly, you shouldn't want to. But here's the thing most developers get wrong: they think MVC is the <em>problem</em> when it's really the <em>misuse</em> of MVC that creates Massive View Controllers.</p>
+
+<p>Let's break it down the way Paul Hudson teaches it in <em>Swift Design Patterns</em>.</p>
+
+<h2>The Three Players</h2>
+<p><strong>Model</strong> owns your data and business logic. A <code>User</code> struct, a <code>NetworkManager</code>, a Core Data stack — these are all models. They should know <em>nothing</em> about how they're displayed.</p>
+
+<p><strong>View</strong> is what the user sees and taps. UILabels, UIButtons, custom cells. Views should be dumb — they display what they're told and report interactions back up.</p>
+
+<p><strong>Controller</strong> is the glue. It listens to the model, updates the view, and handles user input. In UIKit, that's your <code>UIViewController</code>.</p>
+
+<pre><span class="cm">// A clean MVC separation</span>
+<span class="kw">struct</span> <span class="tp">User</span> {                    <span class="cm">// Model</span>
+    <span class="kw">let</span> name: <span class="tp">String</span>
+    <span class="kw">let</span> role: <span class="tp">String</span>
+}
+
+<span class="kw">class</span> <span class="tp">ProfileView</span>: <span class="tp">UIView</span> {     <span class="cm">// View</span>
+    <span class="kw">let</span> nameLabel = <span class="tp">UILabel</span>()
+    <span class="kw">func</span> <span class="fn">configure</span>(name: <span class="tp">String</span>, role: <span class="tp">String</span>) {
+        nameLabel.text = <span class="str">"\\(name) — \\(role)"</span>
+    }
+}
+
+<span class="kw">class</span> <span class="tp">ProfileVC</span>: <span class="tp">UIViewController</span> { <span class="cm">// Controller</span>
+    <span class="kw">let</span> user = <span class="tp">User</span>(name: <span class="str">"Kyra"</span>, role: <span class="str">"iOS Lead"</span>)
+    <span class="kw">let</span> profileView = <span class="tp">ProfileView</span>()
+
+    <span class="kw">override func</span> <span class="fn">viewDidLoad</span>() {
+        <span class="kw">super</span>.<span class="fn">viewDidLoad</span>()
+        profileView.<span class="fn">configure</span>(name: user.name, role: user.role)
+    }
+}</pre>
+
+<h2>Why Teams Get This Wrong</h2>
+<p>The classic mistake? Putting networking code, data formatting, and business logic directly in the view controller. Your VC ends up being 2,000 lines long, impossible to test, and painful to hand off to another developer on the team.</p>
+
+<p>As a team lead at RBC, this is the first thing to look for in code reviews. When a view controller is doing too much, it's a sign that responsibilities aren't properly separated.</p>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+When onboarding new developers, MVC is the first conversation to have. Set the standard early: models own data, views own display, controllers coordinate. If your team follows this, your codebase stays navigable at scale.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>MVC isn't outdated — it's misunderstood. The pattern works beautifully when you enforce clean separation. Your job as iOS lead is to make sure your team keeps controllers thin by extracting logic into dedicated model and service layers.</p>
+</div>`
+      },
+      {
+        day: "Tue", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Fixing MVC — Taming the Massive View Controller",
+        subtitle: "Practical strategies to keep your controllers lean without abandoning Apple's architecture.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Yesterday we talked about what MVC <em>should</em> be. Today, let's fix what it usually <em>becomes</em>. Paul Hudson dedicates an entire chapter to this in <em>Swift Design Patterns</em> because the "Massive View Controller" problem is the #1 architectural complaint in the iOS community.</p>
+
+<h2>The Extraction Playbook</h2>
+<p>The fix isn't switching to a new architecture — it's being disciplined about what belongs in a controller. Here's a simple rule: <strong>if it doesn't directly involve coordinating between the model and view, it doesn't belong in the VC.</strong></p>
+
+<p><strong>1. Extract data source logic.</strong> Your <code>UITableViewDataSource</code> methods can live in their own object:</p>
+
+<pre><span class="kw">class</span> <span class="tp">TransactionDataSource</span>: <span class="tp">NSObject</span>, <span class="tp">UITableViewDataSource</span> {
+    <span class="kw">var</span> transactions: [<span class="tp">Transaction</span>] = []
+
+    <span class="kw">func</span> <span class="fn">tableView</span>(_ tableView: <span class="tp">UITableView</span>,
+                   numberOfRowsInSection section: <span class="tp">Int</span>) -> <span class="tp">Int</span> {
+        transactions.count
+    }
+
+    <span class="kw">func</span> <span class="fn">tableView</span>(_ tableView: <span class="tp">UITableView</span>,
+                   cellForRowAt indexPath: <span class="tp">IndexPath</span>) -> <span class="tp">UITableViewCell</span> {
+        <span class="kw">let</span> cell = tableView.<span class="fn">dequeueReusableCell</span>(
+            withIdentifier: <span class="str">"TransactionCell"</span>, for: indexPath
+        )
+        cell.textLabel?.text = transactions[indexPath.row].description
+        <span class="kw">return</span> cell
+    }
+}</pre>
+
+<p><strong>2. Move networking to a service layer.</strong> Your VC should call <code>transactionService.fetch()</code> and get results back — not manage URL sessions directly.</p>
+
+<p><strong>3. Use child view controllers.</strong> Got a complex screen with multiple sections? Each section can be its own child VC with its own lifecycle. Apple designed this API for exactly this purpose.</p>
+
+<p><strong>4. Formatters and helpers go in extensions or standalone types.</strong> Date formatting, currency conversion, string manipulation — none of this belongs in a controller.</p>
+
+<h2>The Litmus Test</h2>
+<p>Hudson suggests a practical rule: <strong>if your view controller file is over 200 lines, something is in the wrong place.</strong> It's not a hard limit, but it's a great code review guideline for your team.</p>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+Set up a linting rule or informal team standard: flag VCs over 200 lines in PRs. Not as a hard block — as a discussion prompt. "What can we extract?" is one of the most productive code review questions.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>You don't need to abandon MVC to write clean code. Extract data sources, move networking to services, use child VCs, and keep formatters separate. A thin controller is a testable controller.</p>
+</div>`
+      },
+      {
+        day: "Wed", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "MVVM — When Your Views Need a Brain",
+        subtitle: "The ViewModel pattern that SwiftUI was practically built for, and how to use it with UIKit too.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>If MVC is Apple's first love, MVVM is the community's. <strong>Model-View-ViewModel</strong> has exploded in popularity — partly because SwiftUI's design practically screams for it, and partly because it solves the testability problem that plagues MVC.</p>
+
+<h2>The Core Idea</h2>
+<p>MVVM inserts a new layer — the <strong>ViewModel</strong> — between the Model and the View. The ViewModel takes raw model data and transforms it into something the view can directly display. No formatting in the view. No business logic in the controller. The ViewModel owns all of that.</p>
+
+<pre><span class="cm">// Model</span>
+<span class="kw">struct</span> <span class="tp">Account</span> {
+    <span class="kw">let</span> balance: <span class="tp">Double</span>
+    <span class="kw">let</span> currency: <span class="tp">String</span>
+    <span class="kw">let</span> lastUpdated: <span class="tp">Date</span>
+}
+
+<span class="cm">// ViewModel — owns all display logic</span>
+<span class="kw">class</span> <span class="tp">AccountViewModel</span>: <span class="tp">ObservableObject</span> {
+    <span class="kw">@Published var</span> displayBalance: <span class="tp">String</span> = <span class="str">""</span>
+    <span class="kw">@Published var</span> lastUpdatedText: <span class="tp">String</span> = <span class="str">""</span>
+
+    <span class="kw">func</span> <span class="fn">update</span>(with account: <span class="tp">Account</span>) {
+        <span class="kw">let</span> formatter = <span class="tp">NumberFormatter</span>()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = account.currency
+        displayBalance = formatter.<span class="fn">string</span>(from: account.balance <span class="kw">as</span> <span class="tp">NSNumber</span>) ?? <span class="str">"$0.00"</span>
+
+        <span class="kw">let</span> relative = <span class="tp">RelativeDateTimeFormatter</span>()
+        lastUpdatedText = <span class="str">"Updated "</span> + relative.<span class="fn">localizedString</span>(for: account.lastUpdated, relativeTo: <span class="tp">Date</span>())
+    }
+}
+
+<span class="cm">// SwiftUI View — dead simple</span>
+<span class="kw">struct</span> <span class="tp">AccountView</span>: <span class="tp">View</span> {
+    <span class="kw">@ObservedObject var</span> viewModel: <span class="tp">AccountViewModel</span>
+
+    <span class="kw">var</span> body: <span class="kw">some</span> <span class="tp">View</span> {
+        <span class="tp">VStack</span> {
+            <span class="tp">Text</span>(viewModel.displayBalance)
+            <span class="tp">Text</span>(viewModel.lastUpdatedText)
+        }
+    }
+}</pre>
+
+<h2>Why This Matters for Testing</h2>
+<p>The magic of MVVM: you can unit test the ViewModel <em>without any UI at all</em>. Feed it a model, check the output strings. No simulators, no view lifecycle, no flakiness.</p>
+
+<p>This is huge for a banking app. At RBC, where correctness matters enormously (you don't want to display the wrong balance), having testable display logic is a quality-of-life improvement for the entire team.</p>
+
+<h2>MVC vs. MVVM: When to Choose</h2>
+<p>Hudson's take is refreshingly pragmatic: <strong>use MVC for simple screens and MVVM when the view needs significant data transformation.</strong> You don't have to pick one for the whole app. Mix them based on complexity.</p>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+Don't mandate one architecture for everything. Let your team use MVC for settings screens and MVVM for complex data displays. What matters is that the <em>chosen</em> pattern is followed consistently within each feature.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>MVVM shines when views need formatted, transformed data. The ViewModel becomes your testable display-logic layer. In a banking context, that testability is worth its weight in gold.</p>
+</div>`
+      },
+      {
+        day: "Thu", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Delegation — iOS's Favorite Communication Pattern",
+        subtitle: "How delegation works, why Apple uses it everywhere, and how to design great delegate protocols.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>If you've ever written <code>tableView.delegate = self</code>, you've used delegation. It's Apple's go-to communication pattern — and for good reason. Delegation is simple, type-safe, and creates clear one-to-one relationships between objects.</p>
+
+<h2>How It Works</h2>
+<p>Delegation follows a three-part recipe:</p>
+<p><strong>1.</strong> Define a protocol describing what messages the delegate will receive.</p>
+<p><strong>2.</strong> The delegating object holds a <code>weak</code> reference to its delegate.</p>
+<p><strong>3.</strong> The delegate (usually a view controller) conforms to the protocol and responds.</p>
+
+<pre><span class="kw">protocol</span> <span class="tp">PaymentFormDelegate</span>: <span class="tp">AnyObject</span> {
+    <span class="kw">func</span> <span class="fn">paymentForm</span>(_ form: <span class="tp">PaymentFormView</span>,
+                     didSubmitAmount amount: <span class="tp">Decimal</span>)
+    <span class="kw">func</span> <span class="fn">paymentFormDidCancel</span>(_ form: <span class="tp">PaymentFormView</span>)
+}
+
+<span class="kw">class</span> <span class="tp">PaymentFormView</span>: <span class="tp">UIView</span> {
+    <span class="kw">weak var</span> delegate: <span class="tp">PaymentFormDelegate</span>?
+
+    <span class="kw">@objc func</span> <span class="fn">submitTapped</span>() {
+        delegate?.<span class="fn">paymentForm</span>(<span class="kw">self</span>, didSubmitAmount: currentAmount)
+    }
+
+    <span class="kw">@objc func</span> <span class="fn">cancelTapped</span>() {
+        delegate?.<span class="fn">paymentFormDidCancel</span>(<span class="kw">self</span>)
+    }
+}</pre>
+
+<h2>The <code>weak</code> Keyword Is Non-Negotiable</h2>
+<p>Delegates <strong>must</strong> be <code>weak</code>. Without it, you create a retain cycle — the delegating object holds onto the delegate, and if the delegate also holds the delegating object, neither ever gets deallocated. Memory leaks in a banking app are a ticket to a bad day.</p>
+
+<h2>Designing Great Delegate Protocols</h2>
+<p>Hudson emphasizes Apple's naming convention: <strong>start each method with the name of the delegating object</strong> and pass <code>self</code> as the first parameter. This matters when one object is the delegate of multiple instances of the same type.</p>
+
+<p>Also: keep delegate protocols focused. If your protocol has 12 methods, you probably need to split it into multiple protocols. Use <code>@objc optional</code> methods sparingly — in Swift, it's better to provide default implementations via protocol extensions.</p>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+In code reviews, check for two things: (1) Is the delegate property <code>weak</code>? (2) Does the protocol follow Apple's naming conventions? Consistency here makes your codebase feel professional and predictable for new team members.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>Delegation is the backbone of iOS development. Always use <code>weak</code> references, follow Apple's naming conventions, and keep protocols focused. It's the simplest pattern that just works.</p>
+</div>`
+      },
+      {
+        day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz",
+        title: "Week 1 Quiz — Architectural Patterns",
+        questions: [
+          {
+            q: "In MVC, which component should contain business logic like data validation?",
+            options: ["The Model layer", "The View layer", "The Controller layer", "The AppDelegate"],
+            correct: 0,
+            explanation: "The Model owns data and business logic. Controllers coordinate, views display."
+          },
+          {
+            q: "What's Paul Hudson's practical guideline for when a view controller is too large?",
+            options: ["Over 500 lines", "Over 200 lines", "Over 100 lines", "Over 1000 lines"],
+            correct: 1,
+            explanation: "Hudson suggests 200 lines as a practical threshold to trigger refactoring discussions."
+          },
+          {
+            q: "What's the primary advantage of MVVM over MVC?",
+            options: ["It's faster at runtime", "The ViewModel is unit-testable without UI", "It uses less memory", "Apple officially recommends it"],
+            correct: 1,
+            explanation: "MVVM's killer feature is testability — ViewModels can be tested without simulators or view lifecycles."
+          },
+          {
+            q: "Why must delegate properties be declared as `weak`?",
+            options: ["To improve performance", "To prevent retain cycles and memory leaks", "Because Swift requires it", "To allow optional chaining"],
+            correct: 1,
+            explanation: "Without weak, the delegate and delegating object can hold strong references to each other, causing a retain cycle."
+          },
+          {
+            q: "When should you use MVVM vs. MVC according to Hudson's guidance?",
+            options: ["Always use MVVM", "Always use MVC", "Use MVVM when views need significant data transformation", "Use whichever is newer"],
+            correct: 2,
+            explanation: "Hudson recommends mixing patterns based on complexity — MVC for simple screens, MVVM for complex data displays."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ─── WEEK 2: Communication Patterns ───
+  {
+    week: 2,
+    weekTitle: "Communication Patterns: How Objects Talk",
+    items: [
+      {
+        day: "Mon", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Selectors — Objective-C's Gift That Keeps On Giving",
+        subtitle: "Understanding #selector, @objc, and why they still matter in modern Swift.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Selectors feel like a relic of the Objective-C era, but they're still everywhere in UIKit. Every <code>addTarget</code>, every <code>Timer</code>, every <code>NotificationCenter</code> observer with a handler — selectors are the mechanism underneath.</p>
+
+<h2>What's Actually Happening</h2>
+<p>A selector is essentially a <strong>method name stored as data</strong>. When you write <code>#selector(buttonTapped)</code>, Swift wraps that method name into a <code>Selector</code> type that the Objective-C runtime can dispatch at runtime.</p>
+
+<pre><span class="kw">class</span> <span class="tp">LoginVC</span>: <span class="tp">UIViewController</span> {
+    <span class="kw">override func</span> <span class="fn">viewDidLoad</span>() {
+        <span class="kw">super</span>.<span class="fn">viewDidLoad</span>()
+        loginButton.<span class="fn">addTarget</span>(
+            <span class="kw">self</span>,
+            action: <span class="kw">#selector</span>(loginTapped),
+            for: .touchUpInside
+        )
+    }
+
+    <span class="kw">@objc func</span> <span class="fn">loginTapped</span>() {
+        <span class="cm">// handle login</span>
+    }
+}</pre>
+
+<p>The <code>@objc</code> attribute is required because selectors are an Objective-C runtime feature. Swift functions aren't visible to that runtime unless you explicitly expose them.</p>
+
+<h2>The Modern Alternative</h2>
+<p>Starting with iOS 14, Apple introduced <code>UIAction</code>-based handlers that use closures instead of selectors. These are type-safe and don't require <code>@objc</code>. But selectors aren't going away — too much of UIKit depends on them.</p>
+
+<pre><span class="cm">// Modern closure-based approach</span>
+loginButton.<span class="fn">addAction</span>(<span class="tp">UIAction</span> { [<span class="kw">weak self</span>] _ <span class="kw">in</span>
+    <span class="kw">self</span>?.<span class="fn">loginTapped</span>()
+}, for: .touchUpInside)</pre>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+For your team: standardize on one approach. If your app supports iOS 14+, closures are cleaner. If you're mixing UIKit patterns, selectors are fine — just ensure <code>@objc</code> is understood and not copy-pasted blindly.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>Selectors bridge Swift and Objective-C's runtime. They require <code>@objc</code> and are still foundational in UIKit. Know them, but prefer closure-based alternatives where available.</p>
+</div>`
+      },
+      {
+        day: "Tue", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Notifications — Broadcasting Without Coupling",
+        subtitle: "NotificationCenter for one-to-many communication and when to reach for it.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Delegation is great for one-to-one communication, but what about when <em>multiple</em> objects need to know about an event? That's where <strong>NotificationCenter</strong> comes in — it's iOS's built-in publish-subscribe system.</p>
+
+<h2>The Broadcast Model</h2>
+<p>Any object can post a notification. Any number of objects can listen. The sender doesn't know or care who's listening — that's the power and the danger.</p>
+
+<pre><span class="cm">// Posting a notification</span>
+<span class="tp">NotificationCenter</span>.default.<span class="fn">post</span>(
+    name: .<span class="fn">init</span>(<span class="str">"UserDidLogin"</span>),
+    object: <span class="kw">nil</span>,
+    userInfo: [<span class="str">"userId"</span>: user.id]
+)
+
+<span class="cm">// Observing (modern closure syntax)</span>
+<span class="tp">NotificationCenter</span>.default.<span class="fn">addObserver</span>(
+    forName: .<span class="fn">init</span>(<span class="str">"UserDidLogin"</span>),
+    object: <span class="kw">nil</span>,
+    queue: .main
+) { notification <span class="kw">in</span>
+    <span class="kw">guard let</span> userId = notification.userInfo?[<span class="str">"userId"</span>] <span class="kw">as?</span> <span class="tp">String</span> <span class="kw">else</span> { <span class="kw">return</span> }
+    <span class="fn">print</span>(<span class="str">"User logged in: \\(userId)"</span>)
+}</pre>
+
+<h2>When to Use Notifications vs. Delegation</h2>
+<p>Use <strong>delegation</strong> when there's a clear one-to-one relationship (a form reports to its controller). Use <strong>notifications</strong> when an event needs to reach multiple unrelated parts of the app (user logged in, theme changed, data synced).</p>
+
+<p>The trap: notifications are easy to add and hard to debug. When something goes wrong, there's no compiler trail from sender to receiver. Hudson advises using them sparingly and <strong>always defining notification names as static constants</strong>, never raw strings scattered around your code.</p>
+
+<pre><span class="kw">extension</span> <span class="tp">Notification.Name</span> {
+    <span class="kw">static let</span> userDidLogin = <span class="tp">Notification.Name</span>(<span class="str">"userDidLogin"</span>)
+    <span class="kw">static let</span> accountBalanceUpdated = <span class="tp">Notification.Name</span>(<span class="str">"accountBalanceUpdated"</span>)
+}</pre>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+Create a single file — <code>NotificationNames.swift</code> — where your team defines all custom notification names. This makes the communication graph visible and prevents duplicate or misspelled names.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>Notifications are powerful for one-to-many communication but make code harder to trace. Use them for app-wide events, define names as static constants, and always prefer delegation when the relationship is one-to-one.</p>
+</div>`
+      },
+      {
+        day: "Wed", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Associative Storage & Archiving — Data That Travels",
+        subtitle: "Extending objects with associated data and persisting state with Codable.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Today we're covering two patterns that solve different problems but share a theme: <strong>attaching and preserving data in ways Swift doesn't natively offer</strong>.</p>
+
+<h2>Associative Storage (Associated Objects)</h2>
+<p>Ever wanted to add a stored property to a type via an extension? Swift won't let you — extensions can only add computed properties. But the Objective-C runtime lets you <em>associate</em> data with any object using <code>objc_setAssociatedObject</code>.</p>
+
+<pre><span class="kw">import</span> ObjectiveC
+
+<span class="kw">private var</span> badgeCountKey: <span class="tp">UInt8</span> = <span class="num">0</span>
+
+<span class="kw">extension</span> <span class="tp">UIViewController</span> {
+    <span class="kw">var</span> badgeCount: <span class="tp">Int</span> {
+        <span class="kw">get</span> {
+            <span class="fn">objc_getAssociatedObject</span>(<span class="kw">self</span>, &badgeCountKey) <span class="kw">as?</span> <span class="tp">Int</span> ?? <span class="num">0</span>
+        }
+        <span class="kw">set</span> {
+            <span class="fn">objc_setAssociatedObject</span>(<span class="kw">self</span>, &badgeCountKey, newValue, .OBJC_ASSOCIATION_RETAIN)
+        }
+    }
+}</pre>
+
+<p>It's a power move, but use it sparingly. Hudson calls it a "last resort" — if you find yourself reaching for associated objects often, it's a sign your architecture needs rethinking.</p>
+
+<h2>Archiving with Codable</h2>
+<p>Archiving is about persistence — saving your model data so it survives app termination. <code>Codable</code> is Swift's answer to serialization, and it's elegant:</p>
+
+<pre><span class="kw">struct</span> <span class="tp">UserPreferences</span>: <span class="tp">Codable</span> {
+    <span class="kw">var</span> theme: <span class="tp">String</span>
+    <span class="kw">var</span> notificationsEnabled: <span class="tp">Bool</span>
+    <span class="kw">var</span> preferredCurrency: <span class="tp">String</span>
+}
+
+<span class="cm">// Save</span>
+<span class="kw">let</span> prefs = <span class="tp">UserPreferences</span>(theme: <span class="str">"dark"</span>, notificationsEnabled: <span class="kw">true</span>, preferredCurrency: <span class="str">"CAD"</span>)
+<span class="kw">let</span> data = <span class="kw">try</span> <span class="tp">JSONEncoder</span>().<span class="fn">encode</span>(prefs)
+<span class="tp">UserDefaults</span>.standard.<span class="fn">set</span>(data, forKey: <span class="str">"userPrefs"</span>)
+
+<span class="cm">// Load</span>
+<span class="kw">if let</span> data = <span class="tp">UserDefaults</span>.standard.<span class="fn">data</span>(forKey: <span class="str">"userPrefs"</span>) {
+    <span class="kw">let</span> prefs = <span class="kw">try</span> <span class="tp">JSONDecoder</span>().<span class="fn">decode</span>(<span class="tp">UserPreferences</span>.<span class="kw">self</span>, from: data)
+}</pre>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>Associated objects let you bolt data onto existing types at runtime — powerful but use cautiously. Codable is your go-to for serialization and persistence. Together, they handle data that needs to travel or stick around.</p>
+</div>`
+      },
+      {
+        day: "Thu", type: "lesson", tag: "Platform", tagClass: "tag-platform",
+        title: "Bundles — Understanding Your App's Package Deal",
+        subtitle: "How resources are organized, located, and loaded in iOS apps and frameworks.",
+        body: `<h2>Good morning, Kyra.</h2>
+<p>Bundles are one of those things every iOS developer uses daily but rarely thinks about. Every time you load an image with <code>UIImage(named:)</code> or read a JSON file from your project, you're interacting with the bundle system.</p>
+
+<h2>What Is a Bundle?</h2>
+<p>A bundle is a <strong>directory with a known structure</strong> that contains executable code and resources. Your app is a bundle (<code>.app</code>). Frameworks are bundles (<code>.framework</code>). Even Swift Packages produce bundles for their resources.</p>
+
+<pre><span class="cm">// The main app bundle</span>
+<span class="kw">let</span> appBundle = <span class="tp">Bundle</span>.main
+
+<span class="cm">// Loading a JSON file from the bundle</span>
+<span class="kw">guard let</span> url = appBundle.<span class="fn">url</span>(
+    forResource: <span class="str">"config"</span>,
+    withExtension: <span class="str">"json"</span>
+) <span class="kw">else</span> {
+    <span class="fn">fatalError</span>(<span class="str">"Missing config.json"</span>)
+}
+<span class="kw">let</span> data = <span class="kw">try</span> <span class="tp">Data</span>(contentsOf: url)
+
+<span class="cm">// Loading from a framework bundle</span>
+<span class="kw">let</span> frameworkBundle = <span class="tp">Bundle</span>(for: <span class="tp">MyFrameworkClass</span>.<span class="kw">self</span>)
+<span class="kw">let</span> image = <span class="tp">UIImage</span>(named: <span class="str">"logo"</span>, in: frameworkBundle, compatibleWith: <span class="kw">nil</span>)</pre>
+
+<h2>Why This Matters for Teams</h2>
+<p>When your team modularizes the codebase into frameworks or Swift Packages (which you should at RBC's scale), understanding bundles becomes critical. A common bug: loading resources from <code>Bundle.main</code> when they actually live in a framework's bundle. This works in debug but can fail silently in production.</p>
+
+<p>Hudson's advice: <strong>always be explicit about which bundle you're loading from</strong>, especially in shared code. Never assume <code>Bundle.main</code>.</p>
+
+<div class="callout">
+<div class="callout-title">Leadership Angle</div>
+As you modularize the RBC iOS codebase, establish a pattern for resource loading. Each module should have a helper like <code>Bundle.myModule</code> that correctly resolves its own bundle, whether it's a framework or Swift Package.
+</div>
+
+<div class="key-takeaway">
+<h3>Key Takeaway</h3>
+<p>Bundles organize code and resources into discoverable packages. Always be explicit about which bundle you're loading from — especially as your app grows into multiple modules.</p>
+</div>`
+      },
+      {
+        day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz",
+        title: "Week 2 Quiz — Communication Patterns",
+        questions: [
+          { q: "Why do selector-based methods require the @objc attribute?", options: ["For performance optimization", "Because selectors use the Objective-C runtime", "It's a Swift compiler requirement", "To enable access control"], correct: 1, explanation: "Selectors are an Objective-C runtime feature. @objc exposes Swift methods to that runtime." },
+          { q: "When should you prefer NotificationCenter over delegation?", options: ["When communication is one-to-one", "When multiple unrelated objects need to respond to an event", "When you need type safety", "When performance is critical"], correct: 1, explanation: "Notifications are for one-to-many communication where the sender doesn't know or care about receivers." },
+          { q: "What's the main risk of overusing associated objects?", options: ["They're too slow", "They indicate architectural problems and bypass Swift's type system", "They cause crashes", "They don't work with Swift"], correct: 1, explanation: "Hudson calls associated objects a 'last resort' — frequent use signals the architecture needs rethinking." },
+          { q: "Why is Bundle.main dangerous in shared framework code?", options: ["It's deprecated", "Resources may live in the framework's own bundle, not the app's", "It only works in debug builds", "It leaks memory"], correct: 1, explanation: "When code runs in a framework, its resources are in the framework bundle, not Bundle.main." },
+          { q: "What's the best practice for defining custom notification names?", options: ["Use raw strings directly", "Define them as static constants on Notification.Name", "Put them in a plist file", "Use enums with raw values"], correct: 1, explanation: "Static constants prevent typos, enable autocomplete, and make the communication graph visible." }
+        ]
+      }
+    ]
+  },
+
+  // ─── WEEK 3: Language Patterns I ───
+  {
+    week: 3, weekTitle: "Language Patterns I: Swift's Type System Superpowers",
+    items: [
+      { day: "Mon", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Initialization — Building Objects the Swift Way", subtitle: "Designated vs. convenience initializers, failable inits, and the two-phase initialization dance.", body: `<h2>Good morning, Kyra.</h2><p>Swift's initialization system is one of the most carefully designed parts of the language. It guarantees that every property is set before use — no null pointer exceptions, no uninitialized memory. But it comes with rules that can trip up even experienced developers.</p><h2>Designated vs. Convenience</h2><p><strong>Designated initializers</strong> are the primary initializers. They must set every stored property and call a superclass designated initializer. <strong>Convenience initializers</strong> are secondary — they call another initializer in the same class.</p><pre><span class="kw">class</span> <span class="tp">BankTransaction</span> {
+    <span class="kw">let</span> amount: <span class="tp">Decimal</span>
+    <span class="kw">let</span> currency: <span class="tp">String</span>
+    <span class="kw">let</span> timestamp: <span class="tp">Date</span>
+
+    <span class="cm">// Designated — sets everything</span>
+    <span class="kw">init</span>(amount: <span class="tp">Decimal</span>, currency: <span class="tp">String</span>, timestamp: <span class="tp">Date</span>) {
+        <span class="kw">self</span>.amount = amount
+        <span class="kw">self</span>.currency = currency
+        <span class="kw">self</span>.timestamp = timestamp
+    }
+
+    <span class="cm">// Convenience — provides defaults</span>
+    <span class="kw">convenience init</span>(amount: <span class="tp">Decimal</span>) {
+        <span class="kw">self</span>.<span class="kw">init</span>(amount: amount, currency: <span class="str">"CAD"</span>, timestamp: <span class="tp">Date</span>())
+    }
+}</pre><h2>Failable Initializers</h2><p>When initialization might legitimately fail, use <code>init?</code> — it returns <code>nil</code> instead of crashing.</p><pre><span class="kw">struct</span> <span class="tp">AccountNumber</span> {
+    <span class="kw">let</span> value: <span class="tp">String</span>
+    <span class="kw">init?</span>(rawValue: <span class="tp">String</span>) {
+        <span class="kw">guard</span> rawValue.count == <span class="num">12</span>,
+              rawValue.<span class="fn">allSatisfy</span>({ $0.isNumber }) <span class="kw">else</span> {
+            <span class="kw">return nil</span>
+        }
+        <span class="kw">self</span>.value = rawValue
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Swift's initialization rules exist to prevent bugs. Use designated inits for full setup, convenience inits for common defaults, and failable inits when construction can legitimately fail. Teach your team the two-phase initialization rule — it prevents entire classes of bugs.</p></div>` },
+      { day: "Tue", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Extensions — Adding Powers Without Inheritance", subtitle: "How to organize code horizontally and add functionality to types you don't own.", body: `<h2>Good morning, Kyra.</h2><p>Extensions are one of Swift's most versatile features. They let you add methods, computed properties, initializers, and protocol conformances to <em>any</em> type — including types you didn't write. They're how you organize large files, add convenience APIs, and make third-party types feel native.</p><h2>Organizing With Extensions</h2><p>The most practical use: breaking a large type into logical groups. This is Hudson's recommended approach for keeping types readable without splitting across files.</p><pre><span class="kw">class</span> <span class="tp">AccountDetailVC</span>: <span class="tp">UIViewController</span> {
+    <span class="cm">// Core properties and lifecycle only</span>
+}
+
+<span class="cm">// MARK: - Table View</span>
+<span class="kw">extension</span> <span class="tp">AccountDetailVC</span>: <span class="tp">UITableViewDelegate</span>, <span class="tp">UITableViewDataSource</span> {
+    <span class="cm">// All table view methods here</span>
+}
+
+<span class="cm">// MARK: - Networking</span>
+<span class="kw">extension</span> <span class="tp">AccountDetailVC</span> {
+    <span class="kw">func</span> <span class="fn">fetchAccountDetails</span>() { <span class="cm">/* ... */</span> }
+}
+
+<span class="cm">// MARK: - Formatting</span>
+<span class="kw">extension</span> <span class="tp">AccountDetailVC</span> {
+    <span class="kw">func</span> <span class="fn">formattedBalance</span>() -> <span class="tp">String</span> { <span class="cm">/* ... */</span> }
+}</pre><h2>Extending Types You Don't Own</h2><pre><span class="kw">extension</span> <span class="tp">Decimal</span> {
+    <span class="kw">var</span> asCurrency: <span class="tp">String</span> {
+        <span class="kw">let</span> formatter = <span class="tp">NumberFormatter</span>()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = <span class="str">"CAD"</span>
+        <span class="kw">return</span> formatter.<span class="fn">string</span>(from: <span class="kw">self</span> <span class="kw">as</span> <span class="tp">NSDecimalNumber</span>) ?? <span class="str">"$0.00"</span>
+    }
+}</pre><div class="callout"><div class="callout-title">Leadership Angle</div>Set a team convention: protocol conformances always go in their own extension. This makes it instantly clear what protocols a type conforms to when scanning the file.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Extensions are your primary tool for code organization in Swift. Use them to group protocol conformances, add functionality to types you don't own, and keep your files structured and readable.</p></div>` },
+      { day: "Wed", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Protocols — Designing Contracts, Not Classes", subtitle: "Why protocol-first design leads to more flexible, testable architectures.", body: `<h2>Good morning, Kyra.</h2><p>Protocols are the beating heart of modern Swift. They define <em>what</em> a type can do without dictating <em>how</em>. This is the foundation of protocol-oriented programming — Swift's answer to the rigid hierarchies of class inheritance.</p><h2>Designing with Protocols</h2><p>Instead of creating a base class that subclasses override, define a protocol and let types conform independently:</p><pre><span class="kw">protocol</span> <span class="tp">PaymentProcessor</span> {
+    <span class="kw">var</span> processorName: <span class="tp">String</span> { <span class="kw">get</span> }
+    <span class="kw">func</span> <span class="fn">process</span>(amount: <span class="tp">Decimal</span>, currency: <span class="tp">String</span>) <span class="kw">async throws</span> -> <span class="tp">PaymentResult</span>
+    <span class="kw">func</span> <span class="fn">refund</span>(transactionId: <span class="tp">String</span>) <span class="kw">async throws</span>
+}
+
+<span class="cm">// Different implementations, same contract</span>
+<span class="kw">struct</span> <span class="tp">StripeProcessor</span>: <span class="tp">PaymentProcessor</span> { <span class="cm">/* ... */</span> }
+<span class="kw">struct</span> <span class="tp">ApplePayProcessor</span>: <span class="tp">PaymentProcessor</span> { <span class="cm">/* ... */</span> }
+<span class="kw">struct</span> <span class="tp">MockProcessor</span>: <span class="tp">PaymentProcessor</span> { <span class="cm">/* for tests */</span> }</pre><h2>The Testability Payoff</h2><p>That <code>MockProcessor</code> is the magic. When your code depends on protocols instead of concrete types, you can inject mocks in tests. No network calls, no side effects, full control.</p><pre><span class="kw">class</span> <span class="tp">CheckoutViewModel</span> {
+    <span class="kw">let</span> processor: <span class="tp">PaymentProcessor</span> <span class="cm">// Protocol, not concrete type</span>
+
+    <span class="kw">init</span>(processor: <span class="tp">PaymentProcessor</span>) {
+        <span class="kw">self</span>.processor = processor
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Design to protocols, not classes. This unlocks testability through dependency injection and keeps your architecture flexible. When your team writes <code>let service: SomeProtocol</code> instead of <code>let service = ConcreteService()</code>, good things follow.</p></div>` },
+      { day: "Thu", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Protocol Extensions — Default Implementations That Scale", subtitle: "Adding shared behavior to protocols without inheritance, and understanding static vs. dynamic dispatch.", body: `<h2>Good morning, Kyra.</h2><p>Protocol extensions are what make Swift's protocol-oriented programming truly powerful. They let you provide <strong>default implementations</strong> — shared behavior that any conforming type automatically gets, without a base class.</p><h2>Default Implementations</h2><pre><span class="kw">protocol</span> <span class="tp">Loggable</span> {
+    <span class="kw">var</span> logPrefix: <span class="tp">String</span> { <span class="kw">get</span> }
+    <span class="kw">func</span> <span class="fn">log</span>(_ message: <span class="tp">String</span>)
+}
+
+<span class="kw">extension</span> <span class="tp">Loggable</span> {
+    <span class="kw">var</span> logPrefix: <span class="tp">String</span> { <span class="tp">String</span>(describing: <span class="tp">Self</span>.<span class="kw">self</span>) }
+
+    <span class="kw">func</span> <span class="fn">log</span>(_ message: <span class="tp">String</span>) {
+        <span class="fn">print</span>(<span class="str">"[\\(logPrefix)] \\(message)"</span>)
+    }
+}</pre><p>Now any type that conforms to <code>Loggable</code> gets logging for free. They can override it if needed, or just use the default.</p><h2>The Dispatch Trap</h2><p>Here's the gotcha Hudson warns about: <strong>methods defined only in an extension (not in the protocol itself) use static dispatch</strong>. This means the implementation is chosen at compile time based on the declared type, not the actual type at runtime.</p><pre><span class="kw">protocol</span> <span class="tp">Describable</span> { }
+<span class="kw">extension</span> <span class="tp">Describable</span> {
+    <span class="kw">func</span> <span class="fn">describe</span>() -> <span class="tp">String</span> { <span class="str">"I'm describable"</span> }
+}
+<span class="kw">struct</span> <span class="tp">Dog</span>: <span class="tp">Describable</span> {
+    <span class="kw">func</span> <span class="fn">describe</span>() -> <span class="tp">String</span> { <span class="str">"I'm a dog"</span> }
+}
+
+<span class="kw">let</span> dog = <span class="tp">Dog</span>()
+<span class="kw">let</span> thing: <span class="tp">Describable</span> = dog
+dog.<span class="fn">describe</span>()    <span class="cm">// "I'm a dog"</span>
+thing.<span class="fn">describe</span>()  <span class="cm">// "I'm describable" — SURPRISE!</span></pre><p>If <code>describe()</code> were declared in the protocol, both would return "I'm a dog". This is one of Swift's most common source of bugs.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Protocol extensions provide powerful shared behavior. But always declare methods in the protocol first if you want dynamic dispatch. The static vs. dynamic dispatch distinction is a must-know for your team.</p></div>` },
+      { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 3 Quiz — Language Patterns I", questions: [
+        { q: "What's the difference between a designated and convenience initializer?", options: ["Designated inits are faster", "Designated inits must set all stored properties; convenience inits call other inits", "Convenience inits are for structs only", "There is no difference in Swift"], correct: 1, explanation: "Designated initializers are primary and must fully initialize the type. Convenience initializers delegate to another initializer." },
+        { q: "What can you NOT add to a type via an extension?", options: ["Computed properties", "Methods", "Stored properties", "Protocol conformances"], correct: 2, explanation: "Extensions cannot add stored properties. They can add computed properties, methods, initializers, and protocol conformances." },
+        { q: "Why is protocol-oriented design better for testing than class inheritance?", options: ["Protocols are faster", "You can create mock implementations for dependency injection", "Swift doesn't support class inheritance", "Protocols use less memory"], correct: 1, explanation: "When code depends on protocols, you can inject mock implementations in tests without real dependencies." },
+        { q: "What happens when a method is defined only in a protocol extension, not in the protocol declaration?", options: ["It crashes at runtime", "It uses static dispatch — the compile-time type determines which implementation runs", "It uses dynamic dispatch as normal", "It can't be overridden"], correct: 1, explanation: "Methods in protocol extensions (not declared in the protocol) use static dispatch, which can lead to surprising behavior." },
+        { q: "What's the best way to organize protocol conformances in a file?", options: ["Put everything in the main type declaration", "Use separate extensions for each protocol conformance", "Use separate files for each conformance", "Use nested types"], correct: 1, explanation: "Putting each protocol conformance in its own extension makes it instantly clear what protocols a type conforms to." }
+      ]}
+    ]
+  },
+
+  // ─── WEEK 4: Language Patterns II ───
+  { week: 4, weekTitle: "Language Patterns II: Accessors, Key Paths & Concurrency", items: [
+    { day: "Mon", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Accessors & Property Observers — Reacting to Change", subtitle: "Using didSet, willSet, and computed properties to build reactive data flows.", body: `<h2>Good morning, Kyra.</h2><p>Property observers are Swift's simplest reactive programming mechanism. They let you run code whenever a property changes — no frameworks needed, no subscriptions to manage.</p><h2>didSet and willSet</h2><pre><span class="kw">class</span> <span class="tp">PortfolioViewModel</span> {
+    <span class="kw">var</span> holdings: [<span class="tp">Holding</span>] = [] {
+        <span class="kw">didSet</span> {
+            totalValue = holdings.<span class="fn">reduce</span>(<span class="num">0</span>) { $0 + $1.value }
+            delegate?.<span class="fn">viewModelDidUpdate</span>(<span class="kw">self</span>)
+        }
+    }
+    <span class="kw">private(set) var</span> totalValue: <span class="tp">Decimal</span> = <span class="num">0</span>
+}</pre><p><code>didSet</code> fires after the value changes. <code>willSet</code> fires before, giving you access to the incoming <code>newValue</code>. In practice, <code>didSet</code> is used 90% of the time.</p><h2>Computed Properties</h2><p>When a value can be derived from other state, use computed properties instead of storing redundant data:</p><pre><span class="kw">struct</span> <span class="tp">Portfolio</span> {
+    <span class="kw">var</span> holdings: [<span class="tp">Holding</span>]
+    <span class="kw">var</span> totalValue: <span class="tp">Decimal</span> { holdings.<span class="fn">reduce</span>(<span class="num">0</span>) { $0 + $1.value } }
+    <span class="kw">var</span> isEmpty: <span class="tp">Bool</span> { holdings.isEmpty }
+    <span class="kw">var</span> topHolding: <span class="tp">Holding</span>? { holdings.<span class="fn">max</span>(by: { $0.value < $1.value }) }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Property observers let you react to changes without external frameworks. Computed properties eliminate redundant state. Together, they keep your models clean and self-updating.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Key Paths — Type-Safe References to Properties", subtitle: "How key paths enable powerful generic code and functional patterns.", body: `<h2>Good morning, Kyra.</h2><p>Key paths let you reference a property itself — not its value, but the <em>path</em> to it. Think of it as a type-safe, compile-time-checked way to point to any property on any type.</p><pre><span class="kw">struct</span> <span class="tp">Employee</span> {
+    <span class="kw">var</span> name: <span class="tp">String</span>
+    <span class="kw">var</span> department: <span class="tp">String</span>
+    <span class="kw">var</span> salary: <span class="tp">Double</span>
+}
+
+<span class="kw">let</span> namePath = \\<span class="tp">Employee</span>.name  <span class="cm">// KeyPath&lt;Employee, String&gt;</span>
+
+<span class="cm">// Use with collection methods</span>
+<span class="kw">let</span> names = employees.<span class="fn">map</span>(\\.name)
+<span class="kw">let</span> sorted = employees.<span class="fn">sorted</span>(by: \\.salary)</pre><h2>Key Paths in Generic Code</h2><p>Key paths shine when building generic utilities:</p><pre><span class="kw">extension</span> <span class="tp">Array</span> {
+    <span class="kw">func</span> <span class="fn">unique</span>&lt;<span class="tp">T</span>: <span class="tp">Hashable</span>&gt;(by keyPath: <span class="tp">KeyPath</span>&lt;<span class="tp">Element</span>, <span class="tp">T</span>&gt;) -> [<span class="tp">Element</span>] {
+        <span class="kw">var</span> seen = <span class="tp">Set</span>&lt;<span class="tp">T</span>&gt;()
+        <span class="kw">return</span> <span class="fn">filter</span> { seen.<span class="fn">insert</span>($0[keyPath: keyPath]).inserted }
+    }
+}
+
+<span class="cm">// Usage</span>
+<span class="kw">let</span> uniqueDepts = employees.<span class="fn">unique</span>(by: \\.department)</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Key paths are type-safe references to properties. They enable powerful generic APIs and clean functional code. Use them with <code>map</code>, <code>sorted</code>, and your own generic utilities.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Anonymous Types — Closures, Tuples & Opaque Types", subtitle: "Swift's flexible unnamed types and how they simplify APIs.", body: `<h2>Good morning, Kyra.</h2><p>Not every type needs a name. Swift offers several "anonymous" type mechanisms that keep code concise without sacrificing clarity.</p><h2>Closures as First-Class Types</h2><p>Closures are unnamed functions that capture their surrounding context. They're used everywhere — completion handlers, collection transforms, SwiftUI callbacks:</p><pre><span class="cm">// Typed alias for clarity</span>
+<span class="kw">typealias</span> <span class="tp">CompletionHandler</span> = (<span class="tp">Result</span>&lt;<span class="tp">Data</span>, <span class="tp">Error</span>&gt;) -> <span class="tp">Void</span>
+
+<span class="kw">func</span> <span class="fn">fetchData</span>(completion: <span class="kw">@escaping</span> <span class="tp">CompletionHandler</span>) {
+    <span class="cm">// async work...</span>
+}</pre><h2>Tuples for Lightweight Grouping</h2><pre><span class="kw">func</span> <span class="fn">parseTransaction</span>(_ raw: <span class="tp">String</span>) -> (amount: <span class="tp">Decimal</span>, currency: <span class="tp">String</span>)? {
+    <span class="cm">// Returns a named tuple — no struct needed for internal use</span>
+    <span class="kw">return</span> (amount: <span class="num">100.50</span>, currency: <span class="str">"CAD"</span>)
+}</pre><h2>Opaque Types (some)</h2><p>The <code>some</code> keyword hides the concrete type while preserving type identity — crucial for SwiftUI:</p><pre><span class="kw">var</span> body: <span class="kw">some</span> <span class="tp">View</span> {
+    <span class="cm">// The compiler knows the exact type, but callers just see "some View"</span>
+    <span class="tp">VStack</span> { <span class="tp">Text</span>(<span class="str">"Hello"</span>) }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Closures, tuples, and opaque types are tools for keeping code lightweight. Use closures for callbacks, tuples for internal groupings, opaque types for hiding implementation details. Don't over-name things that don't need names.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Language", tagClass: "tag-language", title: "Concurrency — async/await and Structured Concurrency", subtitle: "Modern Swift concurrency explained: Tasks, actors, and async sequences.", body: `<h2>Good morning, Kyra.</h2><p>Swift's concurrency model (introduced in Swift 5.5) replaces completion handlers with <code>async/await</code>, brings structured concurrency with <code>Task</code> groups, and introduces <code>actors</code> for safe mutable state. This is one of the most important modernizations your team needs to adopt.</p><h2>async/await Basics</h2><pre><span class="kw">func</span> <span class="fn">fetchAccountBalance</span>(for accountId: <span class="tp">String</span>) <span class="kw">async throws</span> -> <span class="tp">Decimal</span> {
+    <span class="kw">let</span> url = <span class="tp">URL</span>(string: <span class="str">"https://api.rbc.com/accounts/\\(accountId)/balance"</span>)!
+    <span class="kw">let</span> (data, _) = <span class="kw">try await</span> <span class="tp">URLSession</span>.shared.<span class="fn">data</span>(from: url)
+    <span class="kw">let</span> response = <span class="kw">try</span> <span class="tp">JSONDecoder</span>().<span class="fn">decode</span>(<span class="tp">BalanceResponse</span>.<span class="kw">self</span>, from: data)
+    <span class="kw">return</span> response.balance
+}
+
+<span class="cm">// Call site reads like synchronous code</span>
+<span class="kw">let</span> balance = <span class="kw">try await</span> <span class="fn">fetchAccountBalance</span>(for: <span class="str">"12345"</span>)</pre><h2>Structured Concurrency</h2><pre><span class="cm">// Fetch multiple accounts in parallel</span>
+<span class="kw">async let</span> checking = <span class="fn">fetchAccountBalance</span>(for: checkingId)
+<span class="kw">async let</span> savings = <span class="fn">fetchAccountBalance</span>(for: savingsId)
+<span class="kw">let</span> total = <span class="kw">try await</span> checking + savings</pre><h2>Actors for Thread Safety</h2><pre><span class="kw">actor</span> <span class="tp">AccountCache</span> {
+    <span class="kw">private var</span> cache: [<span class="tp">String</span>: <span class="tp">Decimal</span>] = [:]
+
+    <span class="kw">func</span> <span class="fn">balance</span>(for id: <span class="tp">String</span>) -> <span class="tp">Decimal</span>? { cache[id] }
+    <span class="kw">func</span> <span class="fn">update</span>(_ id: <span class="tp">String</span>, balance: <span class="tp">Decimal</span>) { cache[id] = balance }
+}</pre><div class="callout"><div class="callout-title">Leadership Angle</div>Migrating to async/await is a team effort. Start with new code, then gradually convert existing completion handler APIs. Create a migration guide for your team — it's one of the highest-value investments you can make.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>async/await makes asynchronous code readable. Structured concurrency ensures tasks are properly scoped and cancelled. Actors eliminate data races. This is the future of Swift — invest in your team learning it deeply.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 4 Quiz — Language Patterns II", questions: [
+      { q: "When does `didSet` fire on a property?", options: ["Before the value changes", "After the value changes", "Only on initial assignment", "Only when explicitly called"], correct: 1, explanation: "didSet fires after the property value has been updated. willSet fires before." },
+      { q: "What type does `\\Employee.name` produce?", options: ["String", "KeyPath<Employee, String>", "Employee", "WritableKeyPath<String, Employee>"], correct: 1, explanation: "Key path expressions produce KeyPath types parameterized on the root type and value type." },
+      { q: "What does the `some` keyword do in `some View`?", options: ["Makes the view optional", "Hides the concrete type while preserving type identity", "Creates a protocol existential", "Makes the view lazy"], correct: 1, explanation: "Opaque types (some) hide the concrete return type while maintaining type identity for the compiler." },
+      { q: "What problem do Swift actors solve?", options: ["Memory leaks", "Data races in concurrent code", "Slow UI rendering", "Large binary sizes"], correct: 1, explanation: "Actors protect mutable state by ensuring only one task accesses their properties at a time." },
+      { q: "What does `async let` enable?", options: ["Lazy evaluation", "Parallel execution of multiple async tasks", "Synchronous-to-async bridging", "Background threading"], correct: 1, explanation: "async let starts concurrent work immediately and lets you await the results later, enabling parallelism." }
+    ]}
+  ]},
+
+  // ─── WEEK 5: Classic Patterns I ───
+  { week: 5, weekTitle: "Classic Design Patterns: The GOF Essentials", items: [
+    { day: "Mon", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Singletons — Shared Resources Done Right", subtitle: "When singletons help, when they hurt, and how to use them without making your code untestable.", body: `<h2>Good morning, Kyra.</h2><p>Singletons are the most controversial pattern in software engineering. Apple uses them everywhere — <code>URLSession.shared</code>, <code>UserDefaults.standard</code>, <code>FileManager.default</code> — but they can make your code rigid and hard to test if misused.</p><h2>The Swift Singleton</h2><pre><span class="kw">class</span> <span class="tp">AnalyticsService</span> {
+    <span class="kw">static let</span> shared = <span class="tp">AnalyticsService</span>()
+    <span class="kw">private init</span>() {} <span class="cm">// Prevents external instantiation</span>
+
+    <span class="kw">func</span> <span class="fn">track</span>(_ event: <span class="tp">String</span>, properties: [<span class="tp">String</span>: <span class="tp">Any</span>] = [:]) {
+        <span class="cm">// send to analytics backend</span>
+    }
+}</pre><h2>The Problem</h2><p>When code calls <code>AnalyticsService.shared.track(...)</code> directly, that code is impossible to test without sending real analytics events. The fix: <strong>depend on a protocol, inject the singleton</strong>.</p><pre><span class="kw">protocol</span> <span class="tp">AnalyticsTracking</span> {
+    <span class="kw">func</span> <span class="fn">track</span>(_ event: <span class="tp">String</span>, properties: [<span class="tp">String</span>: <span class="tp">Any</span>])
+}
+
+<span class="kw">extension</span> <span class="tp">AnalyticsService</span>: <span class="tp">AnalyticsTracking</span> {}
+
+<span class="kw">class</span> <span class="tp">CheckoutVM</span> {
+    <span class="kw">let</span> analytics: <span class="tp">AnalyticsTracking</span>
+    <span class="kw">init</span>(analytics: <span class="tp">AnalyticsTracking</span> = <span class="tp">AnalyticsService</span>.shared) {
+        <span class="kw">self</span>.analytics = analytics
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Singletons are fine for truly shared resources. The key is: always access them through protocols and injection. This keeps code testable while still having a single source of truth in production.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "The Responder Chain — Event Handling the Apple Way", subtitle: "How iOS routes events through the view hierarchy and how to leverage it.", body: `<h2>Good morning, Kyra.</h2><p>When you tap a button, how does iOS know which object should handle it? The <strong>responder chain</strong> — a linked list of <code>UIResponder</code> objects that events travel through until someone handles them.</p><h2>How It Flows</h2><p>Events start at the <strong>first responder</strong> (the most specific view) and travel up: subview → superview → view controller → parent VC → window → application. At each step, the responder can handle the event or pass it up.</p><pre><span class="cm">// Any UIResponder can handle actions</span>
+<span class="kw">class</span> <span class="tp">TransactionCell</span>: <span class="tp">UITableViewCell</span> {
+    <span class="kw">@objc func</span> <span class="fn">flagTransaction</span>() {
+        <span class="cm">// If this cell can't handle it, the event travels up</span>
+        <span class="cm">// through the table view, to the VC, and beyond</span>
+    }
+}
+
+<span class="cm">// Handle actions at the right level</span>
+<span class="kw">class</span> <span class="tp">TransactionListVC</span>: <span class="tp">UIViewController</span> {
+    <span class="kw">override func</span> <span class="fn">canPerformAction</span>(_ action: <span class="tp">Selector</span>, withSender sender: <span class="tp">Any</span>?) -> <span class="tp">Bool</span> {
+        <span class="kw">if</span> action == <span class="kw">#selector</span>(<span class="tp">TransactionCell</span>.flagTransaction) {
+            <span class="kw">return true</span>
+        }
+        <span class="kw">return super</span>.<span class="fn">canPerformAction</span>(action, withSender: sender)
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>The responder chain is iOS's built-in Chain of Responsibility pattern. Understanding it helps you handle events at the right level, implement custom menu actions, and debug mysterious "unrecognized selector" crashes.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Template Method & Enumeration Patterns", subtitle: "Defining algorithm skeletons and iterating collections the Swift way.", body: `<h2>Good morning, Kyra.</h2><p>Two classic patterns today that you use constantly, probably without realizing it.</p><h2>Template Method</h2><p>The Template Method defines the <em>skeleton</em> of an algorithm, letting subclasses fill in specific steps. In iOS, <code>UIViewController</code>'s lifecycle IS a template method — Apple defines the order (<code>viewDidLoad</code> → <code>viewWillAppear</code> → <code>viewDidAppear</code>), you fill in the steps.</p><pre><span class="kw">class</span> <span class="tp">BaseFormVC</span>: <span class="tp">UIViewController</span> {
+    <span class="kw">final func</span> <span class="fn">submitForm</span>() {
+        <span class="kw">guard</span> <span class="fn">validate</span>() <span class="kw">else</span> { <span class="kw">return</span> }
+        <span class="kw">let</span> data = <span class="fn">gatherFormData</span>()
+        <span class="fn">submit</span>(data)
+    }
+
+    <span class="kw">func</span> <span class="fn">validate</span>() -> <span class="tp">Bool</span> { <span class="kw">true</span> }         <span class="cm">// Override in subclass</span>
+    <span class="kw">func</span> <span class="fn">gatherFormData</span>() -> <span class="tp">Data</span> { <span class="tp">Data</span>() } <span class="cm">// Override in subclass</span>
+    <span class="kw">func</span> <span class="fn">submit</span>(_ data: <span class="tp">Data</span>) { }           <span class="cm">// Override in subclass</span>
+}</pre><h2>Enumeration (Iteration)</h2><p>Swift's <code>Sequence</code> and <code>IteratorProtocol</code> let you make any type iterable with <code>for-in</code>:</p><pre><span class="kw">struct</span> <span class="tp">Countdown</span>: <span class="tp">Sequence</span>, <span class="tp">IteratorProtocol</span> {
+    <span class="kw">var</span> count: <span class="tp">Int</span>
+    <span class="kw">mutating func</span> <span class="fn">next</span>() -> <span class="tp">Int</span>? {
+        <span class="kw">guard</span> count > <span class="num">0</span> <span class="kw">else</span> { <span class="kw">return nil</span> }
+        <span class="kw">defer</span> { count -= <span class="num">1</span> }
+        <span class="kw">return</span> count
+    }
+}
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="tp">Countdown</span>(count: <span class="num">5</span>) { <span class="fn">print</span>(i) } <span class="cm">// 5, 4, 3, 2, 1</span></pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Template Method structures algorithms with customizable steps — you use it every time you override lifecycle methods. The Sequence protocol makes custom types iterable. Both are patterns hiding in plain sight.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Proxies & Facades — Simplifying Complex Systems", subtitle: "Wrapping complexity behind clean interfaces for your team's sanity.", body: `<h2>Good morning, Kyra.</h2><p>Two patterns that solve the same fundamental problem: <strong>complex systems are hard to work with</strong>. Proxies and facades wrap that complexity behind simple, clean interfaces.</p><h2>Facade Pattern</h2><p>A facade provides a simplified interface to a complex subsystem. At RBC, imagine wrapping your entire authentication stack:</p><pre><span class="kw">class</span> <span class="tp">AuthFacade</span> {
+    <span class="kw">private let</span> keychainService: <span class="tp">KeychainService</span>
+    <span class="kw">private let</span> biometricAuth: <span class="tp">BiometricAuth</span>
+    <span class="kw">private let</span> tokenManager: <span class="tp">TokenManager</span>
+    <span class="kw">private let</span> sessionTracker: <span class="tp">SessionTracker</span>
+
+    <span class="kw">func</span> <span class="fn">login</span>(credentials: <span class="tp">Credentials</span>) <span class="kw">async throws</span> -> <span class="tp">Session</span> {
+        <span class="kw">let</span> token = <span class="kw">try await</span> tokenManager.<span class="fn">authenticate</span>(credentials)
+        <span class="kw">try</span> keychainService.<span class="fn">store</span>(token)
+        sessionTracker.<span class="fn">begin</span>(token)
+        <span class="kw">return</span> <span class="tp">Session</span>(token: token)
+    }
+}</pre><p>Feature developers don't need to know about keychain, biometrics, or token management — they just call <code>authFacade.login()</code>.</p><h2>Proxy Pattern</h2><p>A proxy controls access to an object. Common in iOS: lazy-loading proxies that defer expensive work until it's actually needed:</p><pre><span class="kw">class</span> <span class="tp">LazyImageProxy</span> {
+    <span class="kw">private let</span> url: <span class="tp">URL</span>
+    <span class="kw">private var</span> cachedImage: <span class="tp">UIImage</span>?
+
+    <span class="kw">var</span> image: <span class="tp">UIImage</span> {
+        <span class="kw">get async</span> {
+            <span class="kw">if let</span> cached = cachedImage { <span class="kw">return</span> cached }
+            <span class="kw">let</span> (data, _) = <span class="kw">try!</span> <span class="kw">await</span> <span class="tp">URLSession</span>.shared.<span class="fn">data</span>(from: url)
+            cachedImage = <span class="tp">UIImage</span>(data: data)
+            <span class="kw">return</span> cachedImage!
+        }
+    }
+}</pre><div class="callout"><div class="callout-title">Leadership Angle</div>Facades are your best friend for managing team boundaries. Each team can own a facade that hides internal complexity. Other teams interact through the simple facade API — clean boundaries, fewer merge conflicts, faster onboarding.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Facades simplify complex subsystems into clean APIs — essential for large team codebases. Proxies control access and defer expensive work. Both reduce cognitive load for the rest of your team.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 5 Quiz — Classic Design Patterns", questions: [
+      { q: "How do you make a singleton testable?", options: ["Make it a struct", "Access it through a protocol and inject it", "Use a global variable instead", "Make all methods static"], correct: 1, explanation: "Depending on a protocol allows injecting mock implementations in tests while using the singleton in production." },
+      { q: "In what order does the responder chain flow?", options: ["Window → App → VC → View", "View → Superview → VC → Window → App", "App → Window → VC → View", "Random based on priority"], correct: 1, explanation: "Events flow from the most specific view up through superviews, VCs, window, to the application." },
+      { q: "Which Apple API is a real-world example of the Template Method pattern?", options: ["URLSession", "UIViewController lifecycle methods", "Codable", "SwiftUI's body property"], correct: 1, explanation: "Apple defines the lifecycle order; you fill in the specific steps by overriding viewDidLoad, viewWillAppear, etc." },
+      { q: "What's the key benefit of the Facade pattern for large teams?", options: ["Better performance", "Hides internal complexity behind a simple API, creating clean team boundaries", "Reduces binary size", "Enables inheritance"], correct: 1, explanation: "Facades let teams own internal complexity while exposing simple APIs to other teams." },
+      { q: "What's the difference between a Proxy and a Facade?", options: ["They're the same thing", "A proxy controls access to one object; a facade simplifies a whole subsystem", "A facade is just a proxy for multiple objects", "A proxy is always lazy"], correct: 1, explanation: "A proxy wraps a single object to control access; a facade wraps an entire subsystem to simplify its interface." }
+    ]}
+  ]},
+
+  // ─── WEEK 6: Classic Patterns II ───
+  { week: 6, weekTitle: "Classic Patterns II: Decorators, Flyweight & More", items: [
+    { day: "Mon", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Decorators — Adding Behavior Without Subclassing", subtitle: "Wrapping objects to extend their behavior dynamically.", body: `<h2>Good morning, Kyra.</h2><p>The Decorator pattern lets you add behavior to an object by wrapping it — no subclassing needed. It's composition over inheritance in action.</p><h2>The Pattern</h2><p>In Swift, decorators work beautifully with protocols:</p><pre><span class="kw">protocol</span> <span class="tp">NetworkClient</span> {
+    <span class="kw">func</span> <span class="fn">fetch</span>(url: <span class="tp">URL</span>) <span class="kw">async throws</span> -> <span class="tp">Data</span>
+}
+
+<span class="cm">// Base implementation</span>
+<span class="kw">struct</span> <span class="tp">URLSessionClient</span>: <span class="tp">NetworkClient</span> {
+    <span class="kw">func</span> <span class="fn">fetch</span>(url: <span class="tp">URL</span>) <span class="kw">async throws</span> -> <span class="tp">Data</span> {
+        <span class="kw">let</span> (data, _) = <span class="kw">try await</span> <span class="tp">URLSession</span>.shared.<span class="fn">data</span>(from: url)
+        <span class="kw">return</span> data
+    }
+}
+
+<span class="cm">// Logging decorator — wraps any NetworkClient</span>
+<span class="kw">struct</span> <span class="tp">LoggingClient</span>: <span class="tp">NetworkClient</span> {
+    <span class="kw">let</span> wrapped: <span class="tp">NetworkClient</span>
+    <span class="kw">func</span> <span class="fn">fetch</span>(url: <span class="tp">URL</span>) <span class="kw">async throws</span> -> <span class="tp">Data</span> {
+        <span class="fn">print</span>(<span class="str">"[Network] Fetching \\(url)"</span>)
+        <span class="kw">let</span> data = <span class="kw">try await</span> wrapped.<span class="fn">fetch</span>(url: url)
+        <span class="fn">print</span>(<span class="str">"[Network] Received \\(data.count) bytes"</span>)
+        <span class="kw">return</span> data
+    }
+}
+
+<span class="cm">// Stack decorators</span>
+<span class="kw">let</span> client = <span class="tp">LoggingClient</span>(wrapped: <span class="tp">URLSessionClient</span>())</pre><p>The beauty: you can stack decorators. Add caching, retries, auth headers — each as a separate wrapper. Each does one thing, and they compose together.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Decorators wrap objects to add behavior. In Swift, protocol-based decorators stack cleanly. Use them for cross-cutting concerns like logging, caching, and retry logic.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Flyweight — Sharing State to Save Memory", subtitle: "How to handle thousands of similar objects without blowing up memory usage.", body: `<h2>Good morning, Kyra.</h2><p>Flyweight is about memory efficiency. When you have many objects that share most of their state, the Flyweight pattern says: <strong>share the common parts, store only the unique parts</strong>.</p><h2>The Classic Example</h2><p>Think of a document editor rendering thousands of characters. Each character has font, size, and color — but most share the same formatting. Instead of duplicating that data thousands of times:</p><pre><span class="cm">// Shared, immutable state (flyweight)</span>
+<span class="kw">class</span> <span class="tp">TextStyle</span> {
+    <span class="kw">let</span> font: <span class="tp">UIFont</span>
+    <span class="kw">let</span> color: <span class="tp">UIColor</span>
+    <span class="kw">let</span> size: <span class="tp">CGFloat</span>
+    <span class="cm">// ... shared across many characters</span>
+}
+
+<span class="cm">// Factory that returns shared instances</span>
+<span class="kw">class</span> <span class="tp">StyleFactory</span> {
+    <span class="kw">private var</span> cache: [<span class="tp">String</span>: <span class="tp">TextStyle</span>] = [:]
+
+    <span class="kw">func</span> <span class="fn">style</span>(font: <span class="tp">String</span>, size: <span class="tp">CGFloat</span>, color: <span class="tp">UIColor</span>) -> <span class="tp">TextStyle</span> {
+        <span class="kw">let</span> key = <span class="str">"\\(font)-\\(size)-\\(color)"</span>
+        <span class="kw">if let</span> existing = cache[key] { <span class="kw">return</span> existing }
+        <span class="kw">let</span> style = <span class="tp">TextStyle</span>(font: .<span class="fn">init</span>(name: font, size: size)!, color: color, size: size)
+        cache[key] = style
+        <span class="kw">return</span> style
+    }
+}</pre><p>In iOS, you see this in <code>UITableView</code> cell reuse, <code>NSCache</code>, and image caching frameworks. Apple's <code>dequeueReusableCell</code> is literally the Flyweight pattern at work.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Flyweight shares immutable state across many objects to save memory. You use it every time you dequeue a reusable cell. Understand the principle — it applies to any scenario with many similar objects.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Observer Pattern — Beyond NotificationCenter", subtitle: "Combine, KVO, and building your own reactive pipelines.", body: `<h2>Good morning, Kyra.</h2><p>We covered NotificationCenter in Week 2, but the Observer pattern goes much deeper. <strong>Combine</strong>, Apple's reactive framework, and <strong>Key-Value Observing (KVO)</strong> are both observer pattern implementations — each with different trade-offs.</p><h2>Combine Publishers</h2><pre><span class="kw">import</span> Combine
+
+<span class="kw">class</span> <span class="tp">SearchViewModel</span> {
+    <span class="kw">@Published var</span> searchText = <span class="str">""</span>
+    <span class="kw">@Published var</span> results: [<span class="tp">SearchResult</span>] = []
+    <span class="kw">private var</span> cancellables = <span class="tp">Set</span>&lt;<span class="tp">AnyCancellable</span>&gt;()
+
+    <span class="kw">init</span>() {
+        $searchText
+            .<span class="fn">debounce</span>(for: .<span class="fn">milliseconds</span>(<span class="num">300</span>), scheduler: <span class="tp">RunLoop</span>.main)
+            .<span class="fn">removeDuplicates</span>()
+            .<span class="fn">flatMap</span> { query <span class="kw">in</span>
+                <span class="tp">SearchService</span>.<span class="fn">search</span>(query)
+            }
+            .<span class="fn">receive</span>(on: <span class="tp">DispatchQueue</span>.main)
+            .<span class="fn">assign</span>(to: &$results)
+    }
+}</pre><p>Combine gives you typed, composable, operator-rich data streams. The <code>@Published</code> property wrapper automatically creates a publisher for any property.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Combine vs. async/await is a common team debate. The pragmatic answer: use <code>@Published</code> for UI binding in UIKit, async/await for request-response flows, and Combine for complex stream transformations. They complement each other.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>The Observer pattern powers reactive programming in iOS. Combine provides typed, composable streams. Know when to use Combine, KVO, and NotificationCenter — each has its place in a well-architected app.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Classic", tagClass: "tag-classic", title: "Strategy & Command Patterns — Swappable Algorithms", subtitle: "Encapsulating behavior as objects for maximum flexibility.", body: `<h2>Good morning, Kyra.</h2><p>Two patterns that are everywhere in Swift, often disguised as closures and protocol conformances.</p><h2>Strategy Pattern</h2><p>Strategy encapsulates an algorithm behind a common interface so you can swap implementations at runtime. In Swift, closures are often the simplest strategy implementation:</p><pre><span class="cm">// Sorting strategies as closures</span>
+<span class="kw">struct</span> <span class="tp">TransactionSorter</span> {
+    <span class="kw">static let</span> byDate: (<span class="tp">Transaction</span>, <span class="tp">Transaction</span>) -> <span class="tp">Bool</span> = { $0.date > $1.date }
+    <span class="kw">static let</span> byAmount: (<span class="tp">Transaction</span>, <span class="tp">Transaction</span>) -> <span class="tp">Bool</span> = { $0.amount > $1.amount }
+    <span class="kw">static let</span> byCategory: (<span class="tp">Transaction</span>, <span class="tp">Transaction</span>) -> <span class="tp">Bool</span> = { $0.category < $1.category }
+}
+
+<span class="cm">// Swap strategy based on user selection</span>
+transactions.<span class="fn">sort</span>(by: <span class="tp">TransactionSorter</span>.byDate)</pre><h2>Command Pattern</h2><p>Command wraps an action as an object — enabling undo/redo, queuing, and logging:</p><pre><span class="kw">protocol</span> <span class="tp">Command</span> {
+    <span class="kw">func</span> <span class="fn">execute</span>()
+    <span class="kw">func</span> <span class="fn">undo</span>()
+}
+
+<span class="kw">struct</span> <span class="tp">TransferCommand</span>: <span class="tp">Command</span> {
+    <span class="kw">let</span> from: <span class="tp">Account</span>, to: <span class="tp">Account</span>, amount: <span class="tp">Decimal</span>
+    <span class="kw">func</span> <span class="fn">execute</span>() { <span class="cm">/* transfer funds */</span> }
+    <span class="kw">func</span> <span class="fn">undo</span>() { <span class="cm">/* reverse transfer */</span> }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Strategy lets you swap algorithms at runtime — closures make this trivial in Swift. Command wraps actions as objects for undo, queuing, and replay. Both are essential for building flexible, user-friendly apps.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 6 Quiz — Classic Patterns II", questions: [
+      { q: "How do protocol-based decorators differ from subclassing?", options: ["They're slower", "They compose behavior through wrapping rather than inheritance", "They require more code", "There's no practical difference"], correct: 1, explanation: "Decorators wrap objects to add behavior through composition, while subclassing adds behavior through inheritance." },
+      { q: "What iOS API is a real-world example of the Flyweight pattern?", options: ["URLSession.shared", "UITableView cell reuse (dequeueReusableCell)", "UserDefaults", "Bundle.main"], correct: 1, explanation: "Cell reuse shares view objects across many rows instead of creating new ones for each — classic Flyweight." },
+      { q: "What does @Published provide in Combine?", options: ["Thread safety", "An automatic publisher for property changes", "Persistence", "Key-Value Observing support"], correct: 1, explanation: "@Published wraps a property with a Combine publisher that emits values whenever the property changes." },
+      { q: "In Swift, what's the simplest implementation of the Strategy pattern?", options: ["Enums with associated values", "Closures", "Protocol inheritance", "Generics"], correct: 1, explanation: "Closures are the most lightweight way to encapsulate and swap algorithms in Swift." },
+      { q: "What key capability does the Command pattern enable?", options: ["Better performance", "Undo/redo functionality by wrapping actions as objects", "Type safety", "Memory optimization"], correct: 1, explanation: "Command pattern encapsulates actions as objects, making them undoable, queueable, and loggable." }
+    ]}
+  ]},
+
+  // ─── WEEK 7: Career Accelerator Level 2 — Swift Deep Dives ───
+  { week: 7, weekTitle: "Level 2: Generics, Protocol-Oriented Programming & SPM", items: [
+    { day: "Mon", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Generics — Writing Code That Adapts", subtitle: "Type-safe, reusable code that works with any type while catching errors at compile time.", body: `<h2>Good morning, Kyra.</h2><p>Generics are what make Swift's standard library possible. <code>Array</code>, <code>Dictionary</code>, <code>Optional</code>, <code>Result</code> — all generic types. When you write generic code, you're writing it once to work with any type, with full compile-time safety.</p><h2>Building Generic Types</h2><pre><span class="kw">struct</span> <span class="tp">APIResponse</span>&lt;<span class="tp">T</span>: <span class="tp">Decodable</span>&gt; {
+    <span class="kw">let</span> data: <span class="tp">T</span>
+    <span class="kw">let</span> statusCode: <span class="tp">Int</span>
+    <span class="kw">let</span> timestamp: <span class="tp">Date</span>
+}
+
+<span class="cm">// Works with any Decodable type</span>
+<span class="kw">let</span> accountResponse: <span class="tp">APIResponse</span>&lt;<span class="tp">Account</span>&gt; = <span class="cm">...</span>
+<span class="kw">let</span> transactionResponse: <span class="tp">APIResponse</span>&lt;[<span class="tp">Transaction</span>]&gt; = <span class="cm">...</span></pre><h2>Generic Constraints</h2><pre><span class="kw">func</span> <span class="fn">findDuplicates</span>&lt;<span class="tp">T</span>: <span class="tp">Hashable</span>&gt;(in items: [<span class="tp">T</span>]) -> [<span class="tp">T</span>] {
+    <span class="kw">var</span> seen = <span class="tp">Set</span>&lt;<span class="tp">T</span>&gt;()
+    <span class="kw">return</span> items.<span class="fn">filter</span> { !seen.<span class="fn">insert</span>($0).inserted }
+}
+
+<span class="cm">// Works with String, Int, or any Hashable type</span>
+<span class="kw">let</span> dupes = <span class="fn">findDuplicates</span>(in: [<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"a"</span>, <span class="str">"c"</span>, <span class="str">"b"</span>])</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Generics let you write flexible, reusable code with compile-time type safety. Use constraints to express requirements. Your team's networking layer, data layer, and utility functions should all leverage generics heavily.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Protocol-Oriented Programming — Thinking Horizontally", subtitle: "Composing behavior with protocols instead of building deep inheritance trees.", body: `<h2>Good morning, Kyra.</h2><p>At WWDC 2015, Apple declared Swift a "protocol-oriented programming language." The idea: instead of building deep class hierarchies (Animal → Mammal → Dog → Labrador), compose behavior horizontally through protocol conformances.</p><h2>Composition Over Inheritance</h2><pre><span class="kw">protocol</span> <span class="tp">Cacheable</span> {
+    <span class="kw">var</span> cacheKey: <span class="tp">String</span> { <span class="kw">get</span> }
+    <span class="kw">var</span> cacheExpiry: <span class="tp">TimeInterval</span> { <span class="kw">get</span> }
+}
+
+<span class="kw">protocol</span> <span class="tp">Trackable</span> {
+    <span class="kw">var</span> analyticsName: <span class="tp">String</span> { <span class="kw">get</span> }
+}
+
+<span class="kw">protocol</span> <span class="tp">Refreshable</span> {
+    <span class="kw">func</span> <span class="fn">refresh</span>() <span class="kw">async throws</span>
+}
+
+<span class="cm">// Compose exactly what you need</span>
+<span class="kw">struct</span> <span class="tp">AccountDashboard</span>: <span class="tp">Cacheable</span>, <span class="tp">Trackable</span>, <span class="tp">Refreshable</span> {
+    <span class="kw">var</span> cacheKey: <span class="tp">String</span> { <span class="str">"dashboard"</span> }
+    <span class="kw">var</span> cacheExpiry: <span class="tp">TimeInterval</span> { <span class="num">300</span> }
+    <span class="kw">var</span> analyticsName: <span class="tp">String</span> { <span class="str">"account_dashboard"</span> }
+    <span class="kw">func</span> <span class="fn">refresh</span>() <span class="kw">async throws</span> { <span class="cm">/* ... */</span> }
+}</pre><p>A class hierarchy would force you to choose one path. Protocols let you mix and match capabilities freely.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Protocol-oriented programming composes behavior horizontally. Define small, focused protocols and let types conform to exactly what they need. This is more flexible than inheritance and avoids the "diamond problem."</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Swift Package Manager — Modularizing Your Codebase", subtitle: "Breaking a monolith into packages for faster builds, clearer ownership, and better testing.", body: `<h2>Good morning, Kyra.</h2><p>Swift Package Manager (SPM) isn't just for third-party dependencies. It's increasingly the way large iOS teams modularize their own codebases. At RBC's scale, this matters enormously for build times, team autonomy, and code ownership.</p><h2>Why Modularize?</h2><p>A monolithic app means every change recompiles everything. With SPM modules, only the changed module and its dependents recompile. For a large team, this can cut build times from 5+ minutes to under a minute.</p><pre><span class="cm">// Package.swift for an internal module</span>
+<span class="kw">let</span> package = <span class="tp">Package</span>(
+    name: <span class="str">"RBCNetworking"</span>,
+    platforms: [.iOS(.<span class="fn">v16</span>)],
+    products: [
+        .<span class="fn">library</span>(name: <span class="str">"RBCNetworking"</span>, targets: [<span class="str">"RBCNetworking"</span>])
+    ],
+    targets: [
+        .<span class="fn">target</span>(name: <span class="str">"RBCNetworking"</span>, dependencies: []),
+        .<span class="fn">testTarget</span>(name: <span class="str">"RBCNetworkingTests"</span>, dependencies: [<span class="str">"RBCNetworking"</span>])
+    ]
+)</pre><h2>Team Boundaries as Module Boundaries</h2><p>The real power: each module has its own test target, its own access control, and can be owned by a specific team. When the payments team changes <code>RBCPayments</code>, the accounts team's module isn't affected.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Start modularization with the networking and shared UI layers — they're the easiest to extract and give the biggest build-time wins. Create a migration roadmap for your team. This is a quarter-long initiative, not a weekend task.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>SPM enables modular architecture at scale. Break your monolith into focused packages with clear ownership. The payoff: faster builds, parallel development, and cleaner team boundaries.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Advanced Concurrency — TaskGroups and AsyncSequence", subtitle: "Managing complex concurrent work with structured concurrency patterns.", body: `<h2>Good morning, Kyra.</h2><p>We covered async/await basics in Week 4. Now let's go deeper into the patterns that handle real-world complexity: <strong>TaskGroup</strong> for dynamic parallelism and <strong>AsyncSequence</strong> for streaming data.</p><h2>TaskGroup for Dynamic Parallelism</h2><pre><span class="kw">func</span> <span class="fn">fetchAllAccountBalances</span>(ids: [<span class="tp">String</span>]) <span class="kw">async throws</span> -> [<span class="tp">String</span>: <span class="tp">Decimal</span>] {
+    <span class="kw">try await</span> <span class="fn">withThrowingTaskGroup</span>(of: (<span class="tp">String</span>, <span class="tp">Decimal</span>).<span class="kw">self</span>) { group <span class="kw">in</span>
+        <span class="kw">for</span> id <span class="kw">in</span> ids {
+            group.<span class="fn">addTask</span> {
+                <span class="kw">let</span> balance = <span class="kw">try await</span> <span class="fn">fetchBalance</span>(for: id)
+                <span class="kw">return</span> (id, balance)
+            }
+        }
+
+        <span class="kw">var</span> results: [<span class="tp">String</span>: <span class="tp">Decimal</span>] = [:]
+        <span class="kw">for try await</span> (id, balance) <span class="kw">in</span> group {
+            results[id] = balance
+        }
+        <span class="kw">return</span> results
+    }
+}</pre><h2>AsyncSequence for Streaming</h2><pre><span class="cm">// Stream real-time price updates</span>
+<span class="kw">for await</span> price <span class="kw">in</span> stockPriceStream {
+    updateChart(with: price)
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>TaskGroup handles dynamic parallel work with automatic cancellation. AsyncSequence lets you process streaming data with familiar for-in syntax. Both build on structured concurrency's guarantee that no work outlives its scope.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 7 Quiz — Generics, POP & SPM", questions: [
+      { q: "What does a generic constraint like <T: Hashable> ensure?", options: ["T must be a class", "T must conform to Hashable, checked at compile time", "T must be a value type", "T can be any type"], correct: 1, explanation: "Generic constraints restrict the type parameter to types that conform to the specified protocol, verified at compile time." },
+      { q: "What's the main advantage of protocol-oriented programming over class inheritance?", options: ["Better performance", "Types can conform to multiple protocols, avoiding rigid hierarchies", "Less code to write", "Automatic serialization"], correct: 1, explanation: "POP allows horizontal composition — types adopt exactly the capabilities they need without deep inheritance trees." },
+      { q: "What's the primary benefit of modularizing with SPM for large teams?", options: ["Smaller app size", "Faster incremental builds and clearer team ownership", "Better animations", "Automatic documentation"], correct: 1, explanation: "Modules only recompile when changed, dramatically speeding up builds. Each module can be owned by a specific team." },
+      { q: "What guarantee does structured concurrency (TaskGroup) provide?", options: ["Tasks run in order", "All tasks in a group complete (or cancel) before the group returns", "Tasks never throw errors", "Tasks use the main thread"], correct: 1, explanation: "Structured concurrency ensures no work outlives its scope — when the group exits, all child tasks are complete or cancelled." },
+      { q: "What protocol makes a type usable with `for await ... in` syntax?", options: ["Sequence", "AsyncSequence", "IteratorProtocol", "Sendable"], correct: 1, explanation: "AsyncSequence is the async equivalent of Sequence, enabling for-await-in loops for streaming data." }
+    ]}
+  ]},
+
+  // ─── WEEK 8: CS Fundamentals ───
+  { week: 8, weekTitle: "Level 2: Computer Science Foundations for iOS", items: [
+    { day: "Mon", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Big O Notation — Measuring What Matters", subtitle: "How to analyze algorithm performance and make informed trade-offs.", body: `<h2>Good morning, Kyra.</h2><p>Big O notation measures how an algorithm's performance scales as input grows. It's not about raw speed — it's about <strong>growth rate</strong>. And it's the language senior developers use to discuss trade-offs in code reviews and architecture discussions.</p><h2>The Common Complexities</h2><p><strong>O(1) — Constant:</strong> Dictionary lookups, array access by index. Doesn't matter if you have 10 or 10 million items — same speed.</p><p><strong>O(n) — Linear:</strong> Scanning through an array. Double the input, double the time. <code>array.contains()</code> on an unsorted array is O(n).</p><p><strong>O(n log n) — Linearithmic:</strong> Swift's built-in <code>sort()</code>. The sweet spot for comparison-based sorting.</p><p><strong>O(n²) — Quadratic:</strong> Nested loops. Common in naive duplicate-finding. Becomes painful around 10,000 items.</p><pre><span class="cm">// O(n²) — nested loop, checking every pair</span>
+<span class="kw">func</span> <span class="fn">hasDuplicateSlow</span>(_ items: [<span class="tp">Int</span>]) -> <span class="tp">Bool</span> {
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..&lt;items.count {
+        <span class="kw">for</span> j <span class="kw">in</span> (i+<span class="num">1</span>)..&lt;items.count {
+            <span class="kw">if</span> items[i] == items[j] { <span class="kw">return true</span> }
+        }
+    }
+    <span class="kw">return false</span>
+}
+
+<span class="cm">// O(n) — use a Set for constant-time lookups</span>
+<span class="kw">func</span> <span class="fn">hasDuplicateFast</span>(_ items: [<span class="tp">Int</span>]) -> <span class="tp">Bool</span> {
+    <span class="kw">var</span> seen = <span class="tp">Set</span>&lt;<span class="tp">Int</span>&gt;()
+    <span class="kw">for</span> item <span class="kw">in</span> items {
+        <span class="kw">if</span> !seen.<span class="fn">insert</span>(item).inserted { <span class="kw">return true</span> }
+    }
+    <span class="kw">return false</span>
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Big O isn't academic — it directly impacts your app's performance. Knowing when to use a Set (O(1) lookup) vs. an Array (O(n) search) can make the difference between a smooth scrolling list and a frozen UI.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Polymorphism — One Interface, Many Forms", subtitle: "How Swift implements polymorphism through protocols, generics, and subclassing.", body: `<h2>Good morning, Kyra.</h2><p>Polymorphism means "many forms" — the ability to treat different types through a common interface. Swift offers three flavors, and knowing when to use each is a senior developer skill.</p><h2>Protocol Polymorphism (Preferred)</h2><pre><span class="kw">protocol</span> <span class="tp">Displayable</span> {
+    <span class="kw">var</span> displayTitle: <span class="tp">String</span> { <span class="kw">get</span> }
+    <span class="kw">var</span> displaySubtitle: <span class="tp">String</span> { <span class="kw">get</span> }
+}
+
+<span class="cm">// Different types, same interface</span>
+<span class="kw">struct</span> <span class="tp">Account</span>: <span class="tp">Displayable</span> { <span class="cm">/* ... */</span> }
+<span class="kw">struct</span> <span class="tp">Transaction</span>: <span class="tp">Displayable</span> { <span class="cm">/* ... */</span> }
+<span class="kw">struct</span> <span class="tp">CreditCard</span>: <span class="tp">Displayable</span> { <span class="cm">/* ... */</span> }
+
+<span class="cm">// One function handles all types</span>
+<span class="kw">func</span> <span class="fn">configure</span>(cell: <span class="tp">UITableViewCell</span>, with item: <span class="tp">Displayable</span>) {
+    cell.textLabel?.text = item.displayTitle
+    cell.detailTextLabel?.text = item.displaySubtitle
+}</pre><h2>Generic Polymorphism</h2><pre><span class="kw">func</span> <span class="fn">process</span>&lt;<span class="tp">T</span>: <span class="tp">Displayable</span> & <span class="tp">Codable</span>&gt;(items: [<span class="tp">T</span>]) { <span class="cm">/* ... */</span> }</pre><p>Generics give you static polymorphism — resolved at compile time with no runtime cost.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Swift supports polymorphism through protocols (most flexible), generics (zero-cost), and subclassing (use sparingly). Protocol-based polymorphism is idiomatic Swift and should be your team's default approach.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Binary Search & Hashing — Essential Algorithms", subtitle: "The algorithms behind Set, Dictionary, and efficient data lookup.", body: `<h2>Good morning, Kyra.</h2><p>Two algorithms power most of the fast data access you rely on in Swift: <strong>binary search</strong> for sorted data and <strong>hashing</strong> for dictionaries and sets.</p><h2>Binary Search</h2><p>If data is sorted, you can find any element in O(log n) — halving the search space with each step:</p><pre><span class="kw">extension</span> <span class="tp">Array</span> <span class="kw">where</span> <span class="tp">Element</span>: <span class="tp">Comparable</span> {
+    <span class="kw">func</span> <span class="fn">binarySearch</span>(for target: <span class="tp">Element</span>) -> <span class="tp">Int</span>? {
+        <span class="kw">var</span> low = <span class="num">0</span>, high = count - <span class="num">1</span>
+        <span class="kw">while</span> low <= high {
+            <span class="kw">let</span> mid = (low + high) / <span class="num">2</span>
+            <span class="kw">if</span> <span class="kw">self</span>[mid] == target { <span class="kw">return</span> mid }
+            <span class="kw">else if</span> <span class="kw">self</span>[mid] < target { low = mid + <span class="num">1</span> }
+            <span class="kw">else</span> { high = mid - <span class="num">1</span> }
+        }
+        <span class="kw">return nil</span>
+    }
+}</pre><h2>Hashing</h2><p>Every time you use a <code>Dictionary</code> or <code>Set</code>, you're using hashing. Swift's <code>Hashable</code> protocol produces an integer hash value that determines where data lives in memory — enabling O(1) average lookups.</p><pre><span class="kw">struct</span> <span class="tp">TransactionID</span>: <span class="tp">Hashable</span> {
+    <span class="kw">let</span> value: <span class="tp">String</span>
+    <span class="kw">func</span> <span class="fn">hash</span>(into hasher: <span class="kw">inout</span> <span class="tp">Hasher</span>) {
+        hasher.<span class="fn">combine</span>(value)
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Binary search gives you O(log n) lookups in sorted data. Hashing gives you O(1) lookups via Set and Dictionary. Choosing the right data structure is often the single biggest performance improvement you can make.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Networking Patterns — Building a Robust API Layer", subtitle: "Request building, response handling, and error management patterns for production apps.", body: `<h2>Good morning, Kyra.</h2><p>Every iOS app talks to servers. The patterns you use for networking determine how maintainable, testable, and reliable your app's data layer is. Let's build a production-grade pattern.</p><h2>The Endpoint Pattern</h2><pre><span class="kw">protocol</span> <span class="tp">Endpoint</span> {
+    <span class="kw">var</span> path: <span class="tp">String</span> { <span class="kw">get</span> }
+    <span class="kw">var</span> method: <span class="tp">HTTPMethod</span> { <span class="kw">get</span> }
+    <span class="kw">var</span> headers: [<span class="tp">String</span>: <span class="tp">String</span>] { <span class="kw">get</span> }
+    <span class="kw">associatedtype</span> <span class="tp">Response</span>: <span class="tp">Decodable</span>
+}
+
+<span class="kw">struct</span> <span class="tp">AccountsEndpoint</span>: <span class="tp">Endpoint</span> {
+    <span class="kw">typealias</span> <span class="tp">Response</span> = [<span class="tp">Account</span>]
+    <span class="kw">var</span> path: <span class="tp">String</span> { <span class="str">"/api/v2/accounts"</span> }
+    <span class="kw">var</span> method: <span class="tp">HTTPMethod</span> { .get }
+    <span class="kw">var</span> headers: [<span class="tp">String</span>: <span class="tp">String</span>] { [:] }
+}
+
+<span class="cm">// Generic network client</span>
+<span class="kw">class</span> <span class="tp">APIClient</span> {
+    <span class="kw">func</span> <span class="fn">request</span>&lt;<span class="tp">E</span>: <span class="tp">Endpoint</span>&gt;(_ endpoint: <span class="tp">E</span>) <span class="kw">async throws</span> -> <span class="tp">E</span>.<span class="tp">Response</span> {
+        <span class="cm">// Build URL, make request, decode response</span>
+        <span class="cm">// All type-safe — the Response type is inferred</span>
+    }
+}
+
+<span class="cm">// Usage — compiler knows the return type</span>
+<span class="kw">let</span> accounts = <span class="kw">try await</span> client.<span class="fn">request</span>(<span class="tp">AccountsEndpoint</span>())</pre><div class="callout"><div class="callout-title">Leadership Angle</div>A well-designed API layer is one of the highest-leverage investments for a team. When adding a new endpoint is just defining a struct, developers move fast and make fewer mistakes. Invest time here early.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Use the Endpoint pattern with associated types for a type-safe networking layer. Each endpoint is a simple struct, the client is generic, and the compiler ensures correctness. This is the pattern that scales.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 8 Quiz — CS Fundamentals", questions: [
+      { q: "What's the time complexity of looking up a value in a Swift Dictionary?", options: ["O(n)", "O(log n)", "O(1) average", "O(n²)"], correct: 2, explanation: "Dictionaries use hashing for O(1) average-case lookups." },
+      { q: "When is binary search applicable?", options: ["On any array", "Only on sorted arrays", "Only on arrays of numbers", "Only on linked lists"], correct: 1, explanation: "Binary search requires sorted data to halve the search space at each step." },
+      { q: "What does the `Hashable` protocol require?", options: ["A sort key", "A hash(into:) method that feeds values into a Hasher", "A unique identifier", "A description string"], correct: 1, explanation: "Hashable types implement hash(into:) to produce hash values for use in Sets and Dictionaries." },
+      { q: "What's the advantage of using associated types in an Endpoint protocol?", options: ["Better performance", "The compiler ensures type-safe response decoding", "Less code to write", "Automatic caching"], correct: 1, explanation: "Associated types let each endpoint declare its response type, so the generic client decodes to the correct type automatically." },
+      { q: "Why is O(n²) problematic in mobile apps?", options: ["It uses too much memory", "Processing time grows quadratically — 10x data means 100x time", "It crashes the app", "It's not compatible with Swift"], correct: 1, explanation: "Quadratic growth means performance degrades rapidly as data grows, causing UI freezes in mobile apps." }
+    ]}
+  ]},
+
+  // ─── WEEK 9: Xcode & Developer Productivity ───
+  { week: 9, weekTitle: "Level 2: Xcode Mastery & Developer Productivity", items: [
+    { day: "Mon", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Xcode Power Tips — Working at Full Speed", subtitle: "Keyboard shortcuts, build settings, and workflows that save hours each week.", body: `<h2>Good morning, Kyra.</h2><p>The difference between a fast iOS developer and a slow one often comes down to Xcode proficiency. Small efficiencies compound — saving 30 seconds per build × 50 builds/day × 5 days = 2+ hours/week.</p><h2>Essential Shortcuts</h2><p><strong>⌘⇧O</strong> — Open Quickly. The single most important shortcut. Type any filename, type name, or method name to jump directly to it.</p><p><strong>⌘⇧J</strong> — Reveal in Navigator. Shows the current file in the project navigator.</p><p><strong>⌃⌘E</strong> — Edit All in Scope. Renames a variable everywhere in the current scope.</p><p><strong>⌘B</strong> — Build. <strong>⌘R</strong> — Run. <strong>⌘U</strong> — Test. The trio you should be using constantly.</p><h2>Build Settings That Matter</h2><p>Enable <strong>Whole Module Optimization</strong> for release builds but use <strong>Incremental</strong> for debug. Set <strong>SWIFT_COMPILATION_MODE = wholemodule</strong> for release and <strong>incremental</strong> for debug.</p><p><strong>Parallel builds</strong>: Xcode builds independent targets in parallel by default. Modularizing with SPM (Week 7) unlocks this fully.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Run a 30-minute "Xcode Power Tips" session with your team. Share shortcuts, discuss build settings, and identify common time sinks. The productivity ROI is immediate and measurable.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Master Open Quickly (⌘⇧O), Edit All in Scope (⌃⌘E), and build settings optimization. These small improvements compound into hours saved weekly. Share them with your team for multiplied impact.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Apple's Documentation — Reading It Like a Pro", subtitle: "How to extract maximum value from Apple's docs, WWDC sessions, and sample code.", body: `<h2>Good morning, Kyra.</h2><p>Apple's documentation is vast and sometimes frustrating, but knowing how to navigate it efficiently is a superpower. Here's how senior developers use it.</p><h2>The Documentation Hierarchy</h2><p><strong>1. API Reference:</strong> Start here. <code>developer.apple.com/documentation/</code> — search for the exact class, method, or framework. The "Overview" section often contains the most valuable architectural context.</p><p><strong>2. WWDC Sessions:</strong> The gold standard for understanding <em>why</em> something works a certain way. Search <code>developer.apple.com/videos/</code>. Pro tip: read the transcripts instead of watching — it's 3x faster.</p><p><strong>3. Sample Code:</strong> Apple's sample projects show idiomatic usage. Search for them on the documentation page for any framework.</p><p><strong>4. Human Interface Guidelines:</strong> <code>developer.apple.com/design/</code> — essential for understanding what Apple expects your app to look and feel like.</p><h2>Quick Look in Xcode</h2><p><strong>⌥ click</strong> any symbol in Xcode to see its documentation inline. <strong>⌘ click</strong> to jump to the declaration. These two gestures should be muscle memory.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Apple's docs are layered: API reference for specifics, WWDC transcripts for context, sample code for patterns, HIG for design. Use Option-click in Xcode constantly. Teaching your team to self-serve documentation reduces bottlenecks.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Code Organization — Structuring Projects That Scale", subtitle: "Folder structure, naming conventions, and access control strategies.", body: `<h2>Good morning, Kyra.</h2><p>How you organize your project files affects how quickly new developers get productive, how easy it is to find things, and how cleanly features stay separated.</p><h2>Feature-Based vs. Layer-Based</h2><p><strong>Layer-based</strong> (Models/, Views/, Controllers/) breaks down when features grow. You end up scrolling through 50 files in the "Views" folder to find the one you need.</p><p><strong>Feature-based</strong> groups everything for a feature together:</p><pre><span class="cm">RBCBanking/
+├── Features/
+│   ├── Accounts/
+│   │   ├── AccountListView.swift
+│   │   ├── AccountDetailView.swift
+│   │   ├── AccountViewModel.swift
+│   │   ├── AccountService.swift
+│   │   └── AccountModels.swift
+│   ├── Transfers/
+│   │   ├── TransferFormView.swift
+│   │   ├── TransferViewModel.swift
+│   │   └── ...
+│   └── Settings/
+├── Core/
+│   ├── Networking/
+│   ├── Persistence/
+│   └── Extensions/
+└── Resources/</span></pre><h2>Access Control</h2><p>Use <code>internal</code> (the default) within modules, <code>public</code> for module APIs, and <code>private</code>/<code>fileprivate</code> to hide implementation details. When modularizing with SPM, <code>public</code> vs. <code>internal</code> becomes your API design tool.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Organize by feature, not by layer. Use access control intentionally — it's your tool for communicating what's public API vs. internal implementation. A well-organized project is one where a new developer can find anything in under 30 seconds.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Career L2", tagClass: "tag-career", title: "Hashing & Encryption — Security for Banking Apps", subtitle: "Understanding hashing, encryption, and Keychain for sensitive data.", body: `<h2>Good morning, Kyra.</h2><p>At RBC, security isn't optional. Understanding the difference between hashing and encryption — and when to use each — is critical for any iOS developer working on financial apps.</p><h2>Hashing vs. Encryption</h2><p><strong>Hashing</strong> is one-way. You can convert data to a hash, but you can't reverse it. Use it for password verification, data integrity checks, and caching keys.</p><p><strong>Encryption</strong> is two-way. You can encrypt and decrypt data. Use it for sensitive data at rest and in transit.</p><pre><span class="kw">import</span> CryptoKit
+
+<span class="cm">// Hashing — one way</span>
+<span class="kw">let</span> data = <span class="str">"sensitive-input"</span>.<span class="fn">data</span>(using: .utf8)!
+<span class="kw">let</span> hash = <span class="tp">SHA256</span>.<span class="fn">hash</span>(data: data)
+
+<span class="cm">// Symmetric encryption — two way</span>
+<span class="kw">let</span> key = <span class="tp">SymmetricKey</span>(size: .bits256)
+<span class="kw">let</span> sealedBox = <span class="kw">try</span> <span class="tp">AES</span>.<span class="tp">GCM</span>.<span class="fn">seal</span>(data, using: key)
+<span class="kw">let</span> decrypted = <span class="kw">try</span> <span class="tp">AES</span>.<span class="tp">GCM</span>.<span class="fn">open</span>(sealedBox, using: key)</pre><h2>Keychain for Sensitive Storage</h2><p>Never store tokens, passwords, or sensitive data in UserDefaults. The Keychain is Apple's secure, encrypted storage system:</p><pre><span class="cm">// Use a wrapper like KeychainAccess</span>
+<span class="kw">let</span> keychain = <span class="tp">Keychain</span>(service: <span class="str">"com.rbc.banking"</span>)
+keychain[<span class="str">"authToken"</span>] = token  <span class="cm">// Encrypted at rest</span></pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Hashing is one-way (passwords, integrity). Encryption is two-way (sensitive data). Always use Keychain for credentials — never UserDefaults. In banking, these aren't nice-to-haves — they're requirements.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 9 Quiz — Xcode & Productivity", questions: [
+      { q: "What does ⌘⇧O do in Xcode?", options: ["Opens a new file", "Open Quickly — search for any file, type, or method", "Opens Organizer", "Opens the Object Library"], correct: 1, explanation: "Open Quickly is the fastest way to navigate to any file or symbol in your project." },
+      { q: "Why is feature-based folder structure preferred over layer-based?", options: ["It's faster to compile", "Related files are grouped together, making features easier to find and maintain", "Apple recommends it", "It uses less disk space"], correct: 1, explanation: "Feature-based organization keeps all files for a feature together, reducing navigation time and improving cohesion." },
+      { q: "What's the difference between hashing and encryption?", options: ["There is no difference", "Hashing is one-way, encryption is two-way (reversible)", "Hashing is faster", "Encryption is more secure"], correct: 1, explanation: "Hashing produces a fixed-size output that can't be reversed. Encryption can be reversed with the right key." },
+      { q: "Why should sensitive data NOT be stored in UserDefaults?", options: ["It's too slow", "UserDefaults is not encrypted — use Keychain for sensitive data", "UserDefaults has a size limit", "UserDefaults is deprecated"], correct: 1, explanation: "UserDefaults stores data as plain plist files. Keychain provides encrypted, secure storage suitable for credentials." },
+      { q: "What does Option-clicking a symbol in Xcode show?", options: ["The file navigator", "Inline documentation for that symbol", "The breakpoint editor", "The git blame"], correct: 1, explanation: "Option-click shows Quick Help — the inline documentation popup for any symbol." }
+    ]}
+  ]},
+
+  // ─── WEEK 10: Level 3 — Memory & CI ───
+  { week: 10, weekTitle: "Level 3: Memory Management & CI/CD", items: [
+    { day: "Mon", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Retain Cycles — Finding and Fixing Memory Leaks", subtitle: "ARC explained, common retain cycle patterns, and tools to detect them.", body: `<h2>Good morning, Kyra.</h2><p>Swift uses <strong>Automatic Reference Counting (ARC)</strong> to manage memory. It works great — until you accidentally create a retain cycle, where two objects hold strong references to each other and neither can ever be deallocated.</p><h2>The Classic Retain Cycle</h2><pre><span class="kw">class</span> <span class="tp">Parent</span> {
+    <span class="kw">var</span> child: <span class="tp">Child</span>?
+    <span class="kw">deinit</span> { <span class="fn">print</span>(<span class="str">"Parent deallocated"</span>) }
+}
+
+<span class="kw">class</span> <span class="tp">Child</span> {
+    <span class="kw">var</span> parent: <span class="tp">Parent</span>?  <span class="cm">// Strong reference back!</span>
+    <span class="kw">deinit</span> { <span class="fn">print</span>(<span class="str">"Child deallocated"</span>) }
+}
+
+<span class="kw">var</span> p: <span class="tp">Parent</span>? = <span class="tp">Parent</span>()
+<span class="kw">var</span> c: <span class="tp">Child</span>? = <span class="tp">Child</span>()
+p?.child = c
+c?.parent = p
+p = <span class="kw">nil</span>  <span class="cm">// Neither deinit prints — LEAK!</span>
+c = <span class="kw">nil</span></pre><p>The fix: make one reference <code>weak</code> or <code>unowned</code>. Use <code>weak</code> when the reference might become nil. Use <code>unowned</code> when you're certain it won't.</p><h2>Closures Are the #1 Source</h2><pre><span class="cm">// RETAIN CYCLE — self holds the closure, closure captures self</span>
+<span class="kw">class</span> <span class="tp">ViewModel</span> {
+    <span class="kw">var</span> onUpdate: (() -> <span class="tp">Void</span>)?
+    <span class="kw">func</span> <span class="fn">setup</span>() {
+        onUpdate = { <span class="kw">self</span>.<span class="fn">refresh</span>() } <span class="cm">// Strong capture!</span>
+    }
+}
+
+<span class="cm">// FIX — use [weak self]</span>
+onUpdate = { [<span class="kw">weak self</span>] <span class="kw">in</span> <span class="kw">self</span>?.<span class="fn">refresh</span>() }</pre><div class="callout"><div class="callout-title">Leadership Angle</div>Add memory leak detection to your CI pipeline. Use <code>deinit</code> assertions in debug builds and Xcode's Memory Graph Debugger in code reviews. Memory leaks compound over time — catching them early is critical in a banking app.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Retain cycles happen when objects hold strong references to each other. Use <code>[weak self]</code> in closures, <code>weak</code> delegates, and Xcode's Memory Graph Debugger to find leaks. In a long-running banking app, leaks are a serious issue.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Memoization — Caching Expensive Computations", subtitle: "Trading memory for speed by remembering previous results.", body: `<h2>Good morning, Kyra.</h2><p>Memoization is a technique where you cache the result of an expensive function call so you don't have to compute it again. It's simple, effective, and one of those optimizations that senior developers reach for instinctively.</p><h2>The Pattern</h2><pre><span class="kw">class</span> <span class="tp">ExchangeRateService</span> {
+    <span class="kw">private var</span> cache: [<span class="tp">String</span>: (<span class="tp">Decimal</span>, <span class="tp">Date</span>)] = [:]
+    <span class="kw">private let</span> cacheLifetime: <span class="tp">TimeInterval</span> = <span class="num">300</span> <span class="cm">// 5 minutes</span>
+
+    <span class="kw">func</span> <span class="fn">rate</span>(from: <span class="tp">String</span>, to: <span class="tp">String</span>) <span class="kw">async throws</span> -> <span class="tp">Decimal</span> {
+        <span class="kw">let</span> key = <span class="str">"\\(from)-\\(to)"</span>
+
+        <span class="cm">// Check cache first</span>
+        <span class="kw">if let</span> (rate, timestamp) = cache[key],
+           <span class="tp">Date</span>().<span class="fn">timeIntervalSince</span>(timestamp) < cacheLifetime {
+            <span class="kw">return</span> rate
+        }
+
+        <span class="cm">// Cache miss — fetch and store</span>
+        <span class="kw">let</span> rate = <span class="kw">try await</span> <span class="fn">fetchFromAPI</span>(from: from, to: to)
+        cache[key] = (rate, <span class="tp">Date</span>())
+        <span class="kw">return</span> rate
+    }
+}</pre><h2>Generic Memoize Function</h2><pre><span class="kw">func</span> <span class="fn">memoize</span>&lt;<span class="tp">Input</span>: <span class="tp">Hashable</span>, <span class="tp">Output</span>&gt;(
+    _ function: <span class="kw">@escaping</span> (<span class="tp">Input</span>) -> <span class="tp">Output</span>
+) -> (<span class="tp">Input</span>) -> <span class="tp">Output</span> {
+    <span class="kw">var</span> cache: [<span class="tp">Input</span>: <span class="tp">Output</span>] = [:]
+    <span class="kw">return</span> { input <span class="kw">in</span>
+        <span class="kw">if let</span> cached = cache[input] { <span class="kw">return</span> cached }
+        <span class="kw">let</span> result = <span class="fn">function</span>(input)
+        cache[input] = result
+        <span class="kw">return</span> result
+    }
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Memoization caches expensive results for reuse. Add time-based expiry for data that changes. It's a simple pattern with outsized impact — especially for network requests, complex calculations, and data transformations.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Memory Leak Detection — Tools & Techniques", subtitle: "Using Instruments, Memory Graph Debugger, and automated detection.", body: `<h2>Good morning, Kyra.</h2><p>Knowing retain cycles exist isn't enough — you need to <em>find</em> them. Xcode provides powerful tools, and there are patterns for automated detection too.</p><h2>Memory Graph Debugger</h2><p>While your app is running in the debugger, click the <strong>Memory Graph</strong> button in the debug bar (looks like three connected circles). It shows every object in memory and their reference relationships. Look for purple warning icons — those indicate potential leaks.</p><h2>deinit Assertions</h2><pre><span class="kw">class</span> <span class="tp">BaseViewController</span>: <span class="tp">UIViewController</span> {
+    <span class="kw">deinit</span> {
+        <span class="kw">#if</span> DEBUG
+        <span class="fn">print</span>(<span class="str">"✅ \\(type(of: self)) deallocated"</span>)
+        <span class="kw">#endif</span>
+    }
+}</pre><p>If you navigate away from a screen and don't see the deinit message, you have a leak. Simple, effective, and costs nothing.</p><h2>Instruments Leaks Template</h2><p>Profile your app with <strong>Product → Profile → Leaks</strong>. The Leaks instrument monitors allocations and flags objects that can't be reached but haven't been deallocated.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Make it a team standard: every UIViewController subclass inherits from a base class with a deinit log. Run the Leaks instrument monthly. Add memory budget tests for critical flows. Prevention is cheaper than debugging.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Use Memory Graph Debugger for visual inspection, deinit logging for runtime detection, and Instruments Leaks for deep analysis. Make leak detection part of your team's regular workflow — not a last resort.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "CI/CD for iOS — Automating Quality", subtitle: "Setting up continuous integration and delivery pipelines for your iOS team.", body: `<h2>Good morning, Kyra.</h2><p>CI/CD automates what humans forget: running tests, checking code style, building for release, and deploying to TestFlight. For a team lead, setting up a solid pipeline is one of the highest-leverage things you can do.</p><h2>What to Automate</h2><p><strong>On every PR:</strong> Build, run unit tests, run SwiftLint, check for common issues.</p><p><strong>On merge to main:</strong> Full test suite (unit + UI), build for all supported devices, increment build number.</p><p><strong>On release branch:</strong> Archive, sign, upload to TestFlight, notify the team.</p><h2>Xcode Cloud (Apple's CI)</h2><p>Apple's built-in CI/CD integrates directly with Xcode. It runs on Apple's infrastructure, handles signing automatically, and connects to App Store Connect.</p><pre><span class="cm">// xcodebuild command for CI</span>
+<span class="cm">xcodebuild test \\</span>
+<span class="cm">  -scheme RBCBanking \\</span>
+<span class="cm">  -destination 'platform=iOS Simulator,name=iPhone 15' \\</span>
+<span class="cm">  -resultBundlePath TestResults.xcresult</span></pre><h2>Key Metrics to Track</h2><p><strong>Build time:</strong> If it's over 10 minutes, developers will stop running CI. Keep it fast.</p><p><strong>Test reliability:</strong> Flaky tests erode trust in CI. Fix or quarantine them immediately.</p><p><strong>Code coverage:</strong> Track trends, not absolutes. Declining coverage is a warning sign.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>CI/CD automates quality gates: tests, linting, building, and deployment. Start with PR checks, expand to automated TestFlight uploads. Fast, reliable CI is the foundation of a high-velocity team.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 10 Quiz — Memory & CI/CD", questions: [
+      { q: "What's the most common cause of retain cycles in Swift?", options: ["Strong delegate references", "Closures capturing self strongly", "Global variables", "Struct copies"], correct: 1, explanation: "Closures are the #1 source — when an object stores a closure that captures self, a cycle forms unless you use [weak self]." },
+      { q: "When should you use `unowned` instead of `weak`?", options: ["Always — it's faster", "When you're certain the referenced object will outlive the reference", "Never — weak is always safer", "For protocol types only"], correct: 1, explanation: "Use unowned when the referenced object is guaranteed to exist for the lifetime of the reference. It avoids optional unwrapping but crashes if the object is deallocated." },
+      { q: "What does memoization trade?", options: ["Speed for safety", "Memory for speed", "Readability for performance", "Simplicity for flexibility"], correct: 1, explanation: "Memoization caches results in memory to avoid recomputing them — trading memory usage for execution speed." },
+      { q: "What should a CI pipeline run on every pull request?", options: ["Only unit tests", "Build, tests, linting, and common issue checks", "Just SwiftLint", "Full release build with signing"], correct: 1, explanation: "PR checks should be comprehensive (build + test + lint) but fast enough that developers don't bypass them." },
+      { q: "How can you quickly check for memory leaks during development?", options: ["Check app size on disk", "Add deinit logging and check for missing deallocation messages", "Monitor CPU usage", "Count the number of objects"], correct: 1, explanation: "If a view controller's deinit doesn't fire after navigating away, you likely have a retain cycle keeping it alive." }
+    ]}
+  ]},
+
+  // ─── WEEK 11: Level 3 — Advanced Tools ───
+  { week: 11, weekTitle: "Level 3: Advanced Git, Regex & Testing", items: [
+    { day: "Mon", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Advanced Git — Beyond Push and Pull", subtitle: "Interactive rebase, bisect, cherry-pick, and workflows for team collaboration.", body: `<h2>Good morning, Kyra.</h2><p>Most developers know <code>commit</code>, <code>push</code>, <code>pull</code>, and <code>merge</code>. But Git has powerful tools that senior developers use daily to manage complex workflows.</p><h2>Interactive Rebase</h2><p><code>git rebase -i HEAD~5</code> lets you rewrite the last 5 commits — reorder them, squash messy WIP commits into clean ones, or edit commit messages. Essential for keeping PR history clean.</p><h2>Git Bisect</h2><p>When a bug appears and you don't know which commit introduced it, <code>git bisect</code> does a binary search through your history:</p><pre><span class="cm">git bisect start
+git bisect bad          # Current commit has the bug
+git bisect good v2.1.0  # This tag was working
+# Git checks out a middle commit — test it
+git bisect good  # or bad
+# Repeat until Git finds the exact commit</span></pre><h2>Cherry-Pick</h2><p>Need a single commit from another branch? <code>git cherry-pick &lt;sha&gt;</code> applies just that commit to your current branch. Useful for hotfixes.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Establish a team Git workflow: feature branches, squash merges to main, clear commit message standards. Consider requiring squash merges for PRs — it keeps the main branch history clean and bisect-friendly.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Interactive rebase keeps history clean, bisect finds bug-introducing commits fast, and cherry-pick moves individual commits between branches. These tools save hours of debugging and keep your team's Git history useful.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Swift Regex — Pattern Matching in Swift 5.7+", subtitle: "The new regex literal syntax and RegexBuilder for readable patterns.", body: `<h2>Good morning, Kyra.</h2><p>Swift 5.7 introduced first-class regex support with a beautiful builder DSL. No more escaping backslashes in NSRegularExpression strings — regex is now type-safe and readable.</p><h2>Regex Literals</h2><pre><span class="kw">let</span> datePattern = <span class="str">/\\d{4}-\\d{2}-\\d{2}/</span>
+<span class="kw">let</span> input = <span class="str">"Transaction on 2026-03-31 for $100"</span>
+
+<span class="kw">if let</span> match = input.<span class="fn">firstMatch</span>(of: datePattern) {
+    <span class="fn">print</span>(match.output) <span class="cm">// "2026-03-31"</span>
+}</pre><h2>RegexBuilder DSL</h2><pre><span class="kw">import</span> RegexBuilder
+
+<span class="kw">let</span> transactionPattern = <span class="tp">Regex</span> {
+    <span class="str">"$"</span>
+    <span class="tp">Capture</span> {
+        <span class="tp">OneOrMore</span>(.digit)
+        <span class="tp">Optionally</span> {
+            <span class="str">"."</span>
+            <span class="tp">Repeat</span>(.digit, count: <span class="num">2</span>)
+        }
+    }
+    <span class="str">" "</span>
+    <span class="tp">Capture</span> {
+        <span class="tp">ChoiceOf</span> { <span class="str">"CAD"</span>; <span class="str">"USD"</span>; <span class="str">"EUR"</span> }
+    }
+}
+
+<span class="kw">if let</span> match = <span class="str">"$150.00 CAD"</span>.<span class="fn">firstMatch</span>(of: transactionPattern) {
+    <span class="fn">print</span>(match.<span class="num">1</span>) <span class="cm">// "150.00"</span>
+    <span class="fn">print</span>(match.<span class="num">2</span>) <span class="cm">// "CAD"</span>
+}</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Swift's native regex support is type-safe and readable. Use regex literals for simple patterns and RegexBuilder for complex ones. This replaces the clunky NSRegularExpression API entirely.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "Testing Strategies — Unit, Integration & Snapshot Tests", subtitle: "Building a comprehensive testing pyramid for your iOS app.", body: `<h2>Good morning, Kyra.</h2><p>A well-tested iOS app uses different types of tests for different purposes. The testing pyramid prioritizes fast, focused tests at the base with fewer, broader tests at the top.</p><h2>Unit Tests (Foundation)</h2><pre><span class="kw">func</span> <span class="fn">testCurrencyFormatting</span>() {
+    <span class="kw">let</span> vm = <span class="tp">AccountViewModel</span>()
+    vm.<span class="fn">update</span>(with: <span class="tp">Account</span>(balance: <span class="num">1234.56</span>, currency: <span class="str">"CAD"</span>))
+    <span class="fn">XCTAssertEqual</span>(vm.displayBalance, <span class="str">"$1,234.56"</span>)
+}</pre><p>Unit tests are fast (milliseconds), focused (test one thing), and reliable (no network, no UI). They should form 70% of your test suite.</p><h2>Integration Tests (Middle)</h2><p>Test how components work together — ViewModel + Service, Service + Database. Use mock dependencies for external systems but real internal logic.</p><h2>Snapshot Tests (Visual Regression)</h2><p>Capture a screenshot of a view and compare against a baseline. Catches unintended visual changes in PR reviews. Libraries like SnapshotTesting make this trivial.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Set a team testing standard: every new feature needs unit tests for business logic, every bug fix needs a regression test. Track coverage trends weekly. Make tests a PR requirement — not a "nice to have."</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Build a testing pyramid: many fast unit tests, some integration tests, fewer snapshot/UI tests. Test business logic and edge cases, not just the happy path. Make testing a team habit, not an afterthought.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Career L3", tagClass: "tag-career", title: "The Terminal for iOS Developers", subtitle: "Essential command-line skills that make you faster and more capable.", body: `<h2>Good morning, Kyra.</h2><p>The terminal is an iOS developer's power tool. While Xcode handles most tasks, the command line unlocks automation, scripting, and workflows that the IDE can't match.</p><h2>Essential Commands</h2><p><strong><code>xcodebuild</code></strong> — Build, test, and archive from the command line. Essential for CI/CD scripts.</p><p><strong><code>xcrun simctl</code></strong> — Control iOS Simulators programmatically. Boot, install apps, take screenshots, simulate push notifications:</p><pre><span class="cm">xcrun simctl push booted com.rbc.banking notification.apns</span></pre><p><strong><code>swift package</code></strong> — Manage SPM from the command line. <code>swift package resolve</code>, <code>swift build</code>, <code>swift test</code>.</p><p><strong><code>defaults</code></strong> — Read and write app preferences. Useful for debugging UserDefaults:</p><pre><span class="cm">defaults read com.rbc.banking</span></pre><h2>Scripting with Swift</h2><p>You can write shell scripts in Swift:</p><pre><span class="cm">#!/usr/bin/env swift</span>
+<span class="kw">import</span> Foundation
+<span class="kw">let</span> files = <span class="kw">try</span> <span class="tp">FileManager</span>.default.<span class="fn">contentsOfDirectory</span>(atPath: <span class="str">"."</span>)
+<span class="kw">let</span> swiftFiles = files.<span class="fn">filter</span> { $0.<span class="fn">hasSuffix</span>(<span class="str">".swift"</span>) }
+<span class="fn">print</span>(<span class="str">"Found \\(swiftFiles.count) Swift files"</span>)</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>The terminal extends your capabilities beyond Xcode. Master xcodebuild for CI, simctl for simulator control, and Swift scripting for automation. These skills set senior developers apart.</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 11 Quiz — Advanced Tools", questions: [
+      { q: "What does `git bisect` do?", options: ["Splits a branch in two", "Binary search through commits to find the one that introduced a bug", "Merges two branches", "Creates a backup"], correct: 1, explanation: "Git bisect does a binary search through commit history, halving the search space each time to find the exact bug-introducing commit." },
+      { q: "What advantage does Swift's RegexBuilder have over regex literals?", options: ["It's faster at runtime", "It's more readable and provides type-safe captures", "It supports more patterns", "It works on older iOS versions"], correct: 1, explanation: "RegexBuilder uses Swift's DSL syntax for readable, composable patterns with type-safe capture groups." },
+      { q: "What should form the largest portion of your testing pyramid?", options: ["UI tests", "Integration tests", "Unit tests", "Manual tests"], correct: 2, explanation: "Unit tests should be the foundation — they're fast, focused, reliable, and should make up ~70% of your test suite." },
+      { q: "What command controls iOS Simulators from the terminal?", options: ["xcodebuild sim", "xcrun simctl", "swift simulate", "ios-sim"], correct: 1, explanation: "xcrun simctl lets you boot, install apps, send push notifications, and control simulators programmatically." },
+      { q: "What's the benefit of squash merging PRs?", options: ["It's faster", "It keeps the main branch history clean with one commit per feature", "It prevents merge conflicts", "It's required by Git"], correct: 1, explanation: "Squash merging combines all PR commits into one clean commit on main, making history readable and bisect-friendly." }
+    ]}
+  ]},
+
+  // ─── WEEK 12: Leadership & Architecture ───
+  { week: 12, weekTitle: "Level 4: Architecture & iOS Team Leadership", items: [
+    { day: "Mon", type: "lesson", tag: "Leadership", tagClass: "tag-leadership", title: "Scalable Architecture — Designing for Growth", subtitle: "Patterns for apps that need to support multiple teams and features simultaneously.", body: `<h2>Good morning, Kyra.</h2><p>As iOS lead at RBC, you're not just writing code — you're designing systems that multiple teams build on. Scalable architecture is about making it easy to add features without breaking existing ones.</p><h2>The Modular Architecture</h2><p>The pattern that works at scale: <strong>independent feature modules connected through well-defined interfaces</strong>.</p><pre><span class="cm">App Shell (thin orchestration layer)
+├── Feature: Accounts   (owns its views, VMs, services)
+├── Feature: Transfers  (owns its views, VMs, services)
+├── Feature: Cards      (owns its views, VMs, services)
+├── Core: Networking    (shared, protocol-based)
+├── Core: Persistence   (shared, protocol-based)
+├── Core: Design System (shared UI components)
+└── Core: Analytics     (shared tracking)</span></pre><h2>Dependency Rules</h2><p>Features can depend on Core modules but <strong>never on other features</strong>. If Accounts needs something from Transfers, that shared logic moves into a Core module. This prevents spaghetti dependencies and lets teams work independently.</p><h2>The Coordinator Pattern</h2><p>Navigation between features goes through coordinators — objects that own the navigation flow without features knowing about each other.</p><pre><span class="kw">protocol</span> <span class="tp">TransferCoordinating</span> {
+    <span class="kw">func</span> <span class="fn">startTransfer</span>(from account: <span class="tp">AccountID</span>)
+}
+
+<span class="cm">// The Accounts feature calls this without knowing about Transfers</span>
+coordinator.<span class="fn">startTransfer</span>(from: selectedAccount.id)</pre><div class="key-takeaway"><h3>Key Takeaway</h3><p>Scalable architecture = independent feature modules + shared core modules + coordinator-based navigation. Features never depend on each other directly. This is how multi-team iOS development works at scale.</p></div>` },
+    { day: "Tue", type: "lesson", tag: "Leadership", tagClass: "tag-leadership", title: "Code Smells & Technical Debt — Managing Reality", subtitle: "Identifying, prioritizing, and systematically reducing technical debt.", body: `<h2>Good morning, Kyra.</h2><p>Technical debt is inevitable. The question isn't "how do we avoid all debt" — it's "how do we manage it intelligently." As a team lead, this is one of your most important strategic responsibilities.</p><h2>Common Code Smells</h2><p><strong>God Class:</strong> A type that does everything. It's the #1 smell in iOS codebases — usually a massive view controller.</p><p><strong>Feature Envy:</strong> A method that uses more data from another class than its own. It probably belongs in the other class.</p><p><strong>Shotgun Surgery:</strong> When a single change requires modifications in many different files. Sign of poor encapsulation.</p><p><strong>Primitive Obsession:</strong> Using <code>String</code> for everything instead of domain types. An account number should be an <code>AccountNumber</code> type, not a <code>String</code>.</p><h2>Managing Technical Debt</h2><p><strong>1. Track it.</strong> Keep a tech debt backlog. Every code review that identifies debt should create a ticket.</p><p><strong>2. Budget for it.</strong> Allocate 15-20% of each sprint for debt reduction. Without explicit budget, it never gets done.</p><p><strong>3. Pay it strategically.</strong> Fix debt in code you're actively changing. Don't refactor stable code that nobody touches.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Frame tech debt in business terms for stakeholders: "This refactor will reduce our crash rate by 30%" or "This will cut feature delivery time from 3 weeks to 1 week." Business impact is the language that gets resources allocated.</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Technical debt is managed, not eliminated. Track it, budget for it, and pay it strategically in code you're already touching. As a lead, your job is to make the business case for debt reduction.</p></div>` },
+    { day: "Wed", type: "lesson", tag: "Leadership", tagClass: "tag-leadership", title: "Legacy Code — Working With What You've Got", subtitle: "Strategies for safely improving code you didn't write and can't easily test.", body: `<h2>Good morning, Kyra.</h2><p>Most of your career will be spent working with existing code, not greenfield projects. Michael Feathers defines legacy code as <strong>"code without tests."</strong> Here's how to safely improve it.</p><h2>The Strangler Fig Pattern</h2><p>Don't rewrite everything at once. Instead, gradually replace old code with new code, like a strangler fig growing around an old tree:</p><p><strong>1.</strong> Write a new implementation alongside the old one.</p><p><strong>2.</strong> Route traffic/usage to the new implementation behind a feature flag.</p><p><strong>3.</strong> Once stable, remove the old code.</p><h2>The Characterization Test</h2><p>Before changing legacy code, write tests that capture its <em>current</em> behavior — not its intended behavior. This gives you a safety net:</p><pre><span class="kw">func</span> <span class="fn">testLegacyTransactionParsing</span>() {
+    <span class="cm">// This captures what the code ACTUALLY does</span>
+    <span class="cm">// We can debate if it's correct later</span>
+    <span class="kw">let</span> result = <span class="tp">LegacyParser</span>.<span class="fn">parse</span>(<span class="str">"TXN|100|CAD|2026-01-01"</span>)
+    <span class="fn">XCTAssertEqual</span>(result.amount, <span class="num">100</span>)
+    <span class="fn">XCTAssertEqual</span>(result.currency, <span class="str">"CAD"</span>)
+}</pre><h2>The Seam Technique</h2><p>A "seam" is a place where you can change behavior without editing the code itself. In Swift, protocols are perfect seams — extract a protocol from the legacy class, then you can inject new implementations.</p><div class="key-takeaway"><h3>Key Takeaway</h3><p>Improve legacy code incrementally: characterization tests first, then the Strangler Fig pattern for replacement. Use protocols as seams to make legacy code testable. Never rewrite everything at once — that's how projects fail.</p></div>` },
+    { day: "Thu", type: "lesson", tag: "Leadership", tagClass: "tag-leadership", title: "Leading an iOS Team — The Human Side", subtitle: "Code reviews, mentoring, technical decisions, and building a high-performing team culture.", body: `<h2>Good morning, Kyra.</h2><p>The final lesson in your 12-week journey is about the skill that multiplies everything else: <strong>leadership</strong>. Technical excellence matters, but it's your ability to elevate your entire team that defines you as a lead.</p><h2>Code Reviews as Mentorship</h2><p>Every code review is a teaching opportunity. Instead of "fix this," explain <em>why</em>: "This creates a retain cycle because the closure captures self strongly. Using [weak self] here prevents a memory leak when the user navigates away."</p><p>Praise good code as often as you flag issues. "Great use of the strategy pattern here — this makes adding new sort options really clean."</p><h2>Technical Decision-Making</h2><p>When making architectural decisions, document <strong>why</strong>, not just <strong>what</strong>. Use Architecture Decision Records (ADRs) — short documents that capture the context, decision, and consequences:</p><pre><span class="cm">## ADR-012: Use Coordinator Pattern for Navigation
+**Status:** Accepted
+**Context:** Multiple teams need to navigate between features
+without creating direct dependencies.
+**Decision:** Adopt the Coordinator pattern with protocol-based
+routing.
+**Consequences:** Feature modules remain independent. Navigation
+logic is centralized and testable.</span></pre><h2>Building Team Culture</h2><p><strong>Psychological safety:</strong> People need to feel safe making mistakes. If someone introduces a bug, the response should be "how do we prevent this class of bug?" not "who messed up?"</p><p><strong>Knowledge sharing:</strong> Weekly tech talks, pair programming, architecture discussions. When knowledge lives in one person's head, that's a risk.</p><p><strong>Growth paths:</strong> Help each team member identify what they want to learn next and create opportunities for them.</p><div class="callout"><div class="callout-title">Leadership Angle</div>Your goal as lead isn't to write the best code yourself — it's to make your team capable of writing great code without you. Every process you establish, every review you give, every decision you document is an investment in the team's autonomy.
+</div><div class="key-takeaway"><h3>Key Takeaway</h3><p>Lead through code reviews that teach, decisions that are documented, and a culture where people grow. Your impact as a lead is measured by the quality of what your team produces — not what you produce alone. Congratulations on completing your 12-week journey, Kyra!</p></div>` },
+    { day: "Fri", type: "quiz", tag: "Quiz", tagClass: "tag-quiz", title: "Week 12 Final Quiz — Architecture & Leadership", questions: [
+      { q: "In a modular architecture, can Feature A directly depend on Feature B?", options: ["Yes, features can depend on each other", "No — shared logic should move to a Core module", "Only if they're in the same team", "Only through a bridge module"], correct: 1, explanation: "Features depend on Core modules, never on each other. This prevents spaghetti dependencies and enables parallel team development." },
+      { q: "What percentage of sprint time should be allocated to tech debt?", options: ["0% — features only", "15-20% consistently", "100% once a quarter", "Only when stakeholders ask"], correct: 1, explanation: "Consistent 15-20% allocation ensures debt is managed continuously rather than accumulating until it's overwhelming." },
+      { q: "What's a 'characterization test' in the context of legacy code?", options: ["A performance benchmark", "A test that captures the current behavior of code, regardless of correctness", "A UI screenshot test", "A test written before the code exists"], correct: 1, explanation: "Characterization tests document what the code actually does, creating a safety net before refactoring." },
+      { q: "What makes code reviews most effective as a leadership tool?", options: ["Being strict and rejecting most PRs", "Explaining WHY something should change, not just WHAT", "Only reviewing senior developers' code", "Automating all reviews with linters"], correct: 1, explanation: "Explaining the reasoning turns reviews into learning opportunities and helps the whole team internalize good patterns." },
+      { q: "What should an Architecture Decision Record (ADR) capture?", options: ["Only the technical implementation", "Context, decision, and consequences (the WHY)", "Code samples only", "Performance benchmarks"], correct: 1, explanation: "ADRs capture why a decision was made, the alternatives considered, and the trade-offs — not just the implementation." }
+    ]}
+  ]}
+];
+
+// ══════════════════════════════════════════════
+// STATE MANAGEMENT
+// ══════════════════════════════════════════════
+function getState() {
+  try {
+    const raw = sessionStorage.getItem('swiftPatternsState');
+    return raw ? JSON.parse(raw) : { completed: [], quizScores: {} };
+  } catch { return { completed: [], quizScores: {} }; }
+}
+function saveState(state) {
+  try { sessionStorage.setItem('swiftPatternsState', JSON.stringify(state)); } catch {}
+}
+function toggleComplete(lessonId) {
+  const state = getState();
+  const idx = state.completed.indexOf(lessonId);
+  if (idx === -1) state.completed.push(lessonId);
+  else state.completed.splice(idx, 1);
+  saveState(state);
+}
+function isComplete(lessonId) { return getState().completed.includes(lessonId); }
+
+function getLessonId(weekIdx, itemIdx) { return `w${weekIdx}-i${itemIdx}`; }
+
+function getLessonDate(weekIdx, itemIdx) {
+  const dayOffsets = [0, 1, 2, 3, 4]; // Mon-Fri
+  const weekOffset = weekIdx * 7;
+  const d = new Date(START_DATE);
+  d.setDate(d.getDate() + weekOffset + dayOffsets[itemIdx]);
+  return d;
+}
+
+function formatDate(d) {
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+function isToday(d) {
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+}
+
+function getTotalItems() {
+  return curriculum.reduce((sum, w) => sum + w.items.length, 0);
+}
+
+// ══════════════════════════════════════════════
+// RENDERING
+// ══════════════════════════════════════════════
+const app = document.getElementById('app');
+
+function showHome() {
+  const state = getState();
+  const totalItems = getTotalItems();
+  const completedCount = state.completed.length;
+  const pct = Math.round((completedCount / totalItems) * 100);
+
+  let html = `
+    <div class="home-hero">
+      <h1>Your Swift Leadership Journey</h1>
+      <p>12 weeks of design patterns, best practices, and iOS team leadership — delivered in 5-minute reads, inspired by Paul Hudson's Hacking with Swift.</p>
+      <div class="progress-bar-container">
+        <div class="progress-label">
+          <span>${completedCount} of ${totalItems} completed</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  curriculum.forEach((week, wi) => {
+    html += `<div class="week-section">
+      <div class="week-label">Week ${week.week} &middot; ${formatDate(getLessonDate(wi, 0))} – ${formatDate(getLessonDate(wi, 4))}</div>
+      <div class="week-title">${week.weekTitle}</div>
+      <div class="lesson-list">`;
+
+    week.items.forEach((item, ii) => {
+      const lid = getLessonId(wi, ii);
+      const done = isComplete(lid);
+      const lessonDate = getLessonDate(wi, ii);
+      const today = isToday(lessonDate);
+
+      html += `<div class="lesson-item" onclick="${item.type === 'quiz' ? `showQuiz(${wi},${ii})` : `showLesson(${wi},${ii})`}">
+        <span class="lesson-day">${item.day}</span>
+        <span class="lesson-title-text">${done ? '✓ ' : ''}${item.title}${today ? '<span class="today-badge">Today</span>' : ''}</span>
+        <span class="lesson-tag ${item.tagClass}">${item.tag}</span>
+        <span class="lesson-arrow">→</span>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  app.innerHTML = html;
+}
+
+function showLesson(wi, ii) {
+  const week = curriculum[wi];
+  const item = week.items[ii];
+  const lid = getLessonId(wi, ii);
+  const lessonDate = getLessonDate(wi, ii);
+  const done = isComplete(lid);
+
+  // Find prev/next
+  let prevWi = wi, prevIi = ii - 1;
+  if (prevIi < 0) { prevWi--; if (prevWi >= 0) prevIi = curriculum[prevWi].items.length - 1; }
+  let nextWi = wi, nextIi = ii + 1;
+  if (nextIi >= week.items.length) { nextWi++; nextIi = 0; }
+
+  app.innerHTML = `
+    <div class="lesson-view">
+      <div class="lesson-header">
+        <div class="lesson-meta">Week ${week.week} &middot; ${item.day} &middot; ${formatDate(lessonDate)} &middot; <span class="lesson-tag ${item.tagClass}" style="display:inline">${item.tag}</span></div>
+        <h1>${item.title}</h1>
+        <p class="lesson-subtitle">${item.subtitle}</p>
+      </div>
+      <div class="lesson-body">${item.body}</div>
+      <div style="text-align:center; margin: 24px 0;">
+        <button class="btn-complete ${done ? 'completed' : ''}" onclick="toggleComplete('${lid}'); showLesson(${wi},${ii})">
+          ${done ? '✓ Completed' : 'Mark as Complete'}
+        </button>
+      </div>
+      <div class="lesson-nav">
+        ${prevWi >= 0 ? `<button class="nav-prev" onclick="${curriculum[prevWi].items[prevIi].type === 'quiz' ? `showQuiz(${prevWi},${prevIi})` : `showLesson(${prevWi},${prevIi})`}">← Previous</button>` : '<div></div>'}
+        ${nextWi < curriculum.length ? `<button class="nav-next" onclick="${curriculum[nextWi].items[nextIi].type === 'quiz' ? `showQuiz(${nextWi},${nextIi})` : `showLesson(${nextWi},${nextIi})`}">Next →</button>` : '<div></div>'}
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function showQuiz(wi, ii) {
+  const week = curriculum[wi];
+  const item = week.items[ii];
+  const lid = getLessonId(wi, ii);
+  const lessonDate = getLessonDate(wi, ii);
+
+  let html = `
+    <div class="lesson-view">
+      <div class="lesson-header">
+        <div class="lesson-meta">Week ${week.week} &middot; ${item.day} &middot; ${formatDate(lessonDate)} &middot; <span class="lesson-tag tag-quiz" style="display:inline">Quiz</span></div>
+        <h1>${item.title}</h1>
+        <p class="lesson-subtitle">Test your knowledge from this week's lessons. 5 questions, multiple choice.</p>
+      </div>
+      <div class="quiz-container" id="quiz-container">`;
+
+  item.questions.forEach((q, qi) => {
+    html += `<div class="quiz-question" id="qq-${qi}">
+      <div class="quiz-q-num">Question ${qi + 1} of ${item.questions.length}</div>
+      <h3>${q.q}</h3>
+      <div class="quiz-options">`;
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, oi) => {
+      html += `<div class="quiz-option" id="qo-${qi}-${oi}" onclick="selectOption(${qi},${oi})">
+        <span class="opt-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </div>`;
+    });
+    html += `</div><div class="quiz-explanation hidden" id="qe-${qi}">${q.explanation}</div></div>`;
+  });
+
+  html += `<button class="quiz-submit" id="quiz-submit" onclick="submitQuiz(${wi},${ii})">Submit Answers</button>
+    <div class="quiz-result hidden" id="quiz-result"></div>
+    </div>
+    <div class="lesson-nav">
+      <button class="nav-prev" onclick="showLesson(${wi},${ii-1})">← Previous Lesson</button>
+      ${wi + 1 < curriculum.length ? `<button class="nav-next" onclick="showLesson(${wi+1},0)">Next Week →</button>` : '<div></div>'}
+    </div>
+  </div>`;
+
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+  window._quizSelections = {};
+}
+
+function selectOption(qi, oi) {
+  // Clear previous selection for this question
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`qo-${qi}-${i}`);
+    if (el) el.classList.remove('selected');
+  }
+  const el = document.getElementById(`qo-${qi}-${oi}`);
+  if (el) el.classList.add('selected');
+  window._quizSelections[qi] = oi;
+}
+
+function submitQuiz(wi, ii) {
+  const item = curriculum[wi].items[ii];
+  const lid = getLessonId(wi, ii);
+  let score = 0;
+
+  item.questions.forEach((q, qi) => {
+    const selected = window._quizSelections[qi];
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`qo-${qi}-${i}`);
+      if (!el) continue;
+      el.style.cursor = 'default';
+      el.onclick = null;
+      if (i === q.correct) el.classList.add('correct');
+      if (i === selected && i !== q.correct) el.classList.add('wrong');
+    }
+    if (selected === q.correct) score++;
+    const expEl = document.getElementById(`qe-${qi}`);
+    if (expEl) expEl.classList.remove('hidden');
+  });
+
+  const pct = Math.round((score / item.questions.length) * 100);
+  const result = document.getElementById('quiz-result');
+  result.innerHTML = `<div class="quiz-score">${score}/${item.questions.length}</div>
+    <p>${pct >= 80 ? 'Excellent work! You\'ve nailed this week\'s material.' : pct >= 60 ? 'Good job! Review the explanations for the ones you missed.' : 'Keep studying! Re-read this week\'s lessons and try again.'}</p>`;
+  result.classList.remove('hidden');
+
+  document.getElementById('quiz-submit').style.display = 'none';
+
+  // Save score and mark complete
+  const state = getState();
+  state.quizScores[lid] = { score, total: item.questions.length };
+  if (!state.completed.includes(lid)) state.completed.push(lid);
+  saveState(state);
+}
+
+function showDashboard() {
+  const state = getState();
+  const totalItems = getTotalItems();
+  const completedCount = state.completed.length;
+  const totalQuizzes = Object.keys(state.quizScores).length;
+  const avgScore = totalQuizzes > 0
+    ? Math.round(Object.values(state.quizScores).reduce((s, q) => s + (q.score / q.total) * 100, 0) / totalQuizzes)
+    : 0;
+
+  let streakHtml = '';
+  curriculum.forEach((week, wi) => {
+    week.items.forEach((_, ii) => {
+      const lid = getLessonId(wi, ii);
+      const done = state.completed.includes(lid);
+      const today = isToday(getLessonDate(wi, ii));
+      streakHtml += `<div class="streak-cell ${done ? 'done' : ''} ${today ? 'today' : ''}" title="Week ${wi+1}, ${curriculum[wi].items[ii].day}"></div>`;
+    });
+  });
+
+  let quizHtml = '';
+  curriculum.forEach((week, wi) => {
+    week.items.forEach((item, ii) => {
+      if (item.type !== 'quiz') return;
+      const lid = getLessonId(wi, ii);
+      const qs = state.quizScores[lid];
+      quizHtml += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="font-weight:600;font-size:14px;">Week ${week.week}</span>
+        <span style="font-weight:700;color:${qs ? (qs.score/qs.total >= 0.8 ? 'var(--success)' : 'var(--accent)') : 'var(--text-secondary)'}">
+          ${qs ? `${qs.score}/${qs.total}` : '—'}
+        </span>
+      </div>`;
+    });
+  });
+
+  app.innerHTML = `
+    <div class="dashboard">
+      <h1>Your Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">${completedCount}</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">${totalItems - completedCount}</div>
+          <div class="stat-label">Remaining</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">${avgScore}%</div>
+          <div class="stat-label">Avg Quiz Score</div>
+        </div>
+      </div>
+
+      <h2 style="font-family:'Fraunces',serif;margin-bottom:8px;">Progress Map</h2>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Each square is one lesson or quiz. Orange = completed.</p>
+      <div class="streak-grid">${streakHtml}</div>
+
+      <h2 style="font-family:'Fraunces',serif;margin:32px 0 12px;">Quiz Scores</h2>
+      ${quizHtml}
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+showHome();
+</script>
+</body>
+</html>
